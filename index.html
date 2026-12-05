@@ -1673,7 +1673,7 @@ main.page .footer{margin-top:18px!important;font-size:11px}
   let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
-  const F = [], R = [], rip = [], heights = { floor: {}, card: {} }, MAXF = 260, MAXR = 520;
+  const F = [], R = [], rip = [], heights = { floor: {}, card: {} }, MAXF = 260, MAXR = 520, POP_R = 100;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   const rect = () => card && document.body.classList.contains("is-live") ? card.getBoundingClientRect() : null;
@@ -1686,7 +1686,7 @@ main.page .footer{margin-top:18px!important;font-size:11px}
     const rc = surface === "card" ? rect() : null; if (surface === "card" && !rc) return;
     const h = heights[surface], b = Math.round(x / 3), off = Math.min(h[b] || 0, 12);
     h[b] = (h[b] || 0) + r * .5; h[b - 1] = (h[b - 1] || 0) + r * .25; h[b + 1] = (h[b + 1] || 0) + r * .25;
-    R.push({ surface, ox: rc ? x - rc.left : x, off, r, a, tw: rnd(0, 6.28), pop: 0, fade: 0 });
+    R.push({ surface, bin: b, ox: rc ? x - rc.left : x, off, r, a, tw: rnd(0, 6.28), pop: 0, fade: 0 });
     if (R.length > MAXR) { const o = R.find((q) => !q.pop && !q.fade); if (o) o.fade = performance.now(); }
     kick();
   };
@@ -1705,11 +1705,12 @@ main.page .footer{margin-top:18px!important;font-size:11px}
     const now = performance.now(), rc = rect();
     for (const p of R) {
       if (p.pop) continue; const q = pos(p, rc); if (!q) continue;
-      const d = Math.hypot(q.x - e.clientX, q.y - e.clientY), ang = Math.atan2(q.y - e.clientY, q.x - e.clientX) + rnd(-.6, .6);
-      p.pop = now + Math.min(d * .55, 420); p.dx = Math.cos(ang); p.dy = Math.sin(ang);
-      p.dist = rnd(26, 76) + Math.max(0, 1 - d / 380) * 40; p.dur = rnd(520, 820);
+      const d = Math.hypot(q.x - e.clientX, q.y - e.clientY); if (d > POP_R) continue; // only dots near the click
+      const ang = Math.atan2(q.y - e.clientY, q.x - e.clientX) + rnd(-.6, .6);
+      p.pop = now + d * 1.2; p.dx = Math.cos(ang); p.dy = Math.sin(ang);
+      p.dist = rnd(22, 58) + (1 - d / POP_R) * 26; p.dur = rnd(450, 700);
+      const h = heights[p.surface]; for (const [k, v] of [[p.bin, p.r * .5], [p.bin - 1, p.r * .25], [p.bin + 1, p.r * .25]]) h[k] = Math.max(0, (h[k] || 0) - v);
     }
-    heights.floor = {}; heights.card = {};
     rip.push({ x: e.clientX, y: e.clientY, t: now }); kick();
   }, { passive: true });
   function loop(now) {
@@ -1733,7 +1734,7 @@ main.page .footer{margin-top:18px!important;font-size:11px}
     }
     for (let i = rip.length - 1; i >= 0; i--) {
       const t = (now - rip[i].t) / 650; if (t >= 1) { rip.splice(i, 1); continue; }
-      ctx.globalAlpha = .35 * (1 - t); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(rip[i].x, rip[i].y, 6 + 90 * (1 - Math.pow(1 - t, 3)), 0, 6.2832); ctx.stroke();
+      ctx.globalAlpha = .35 * (1 - t); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(rip[i].x, rip[i].y, 6 + POP_R * .75 * (1 - Math.pow(1 - t, 3)), 0, 6.2832); ctx.stroke();
     }
     ctx.globalAlpha = 1;
     raf = F.length || R.length || rip.length ? requestAnimationFrame(loop) : 0;
