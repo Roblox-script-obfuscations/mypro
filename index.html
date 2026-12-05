@@ -1764,10 +1764,10 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
   const F = [], R = [], rip = [];
-  const MAXR = 2000, POP_R = 100, BIN = 4, MAXH = 14, MU = .035; // F (falling grains) is never trimmed
+  const MAXR = 5000, POP_R = 100, BIN = 4, REPOSE = 3, MU = .035; // no height cap; only the slope of a pile is limited. F (falling grains) is never trimmed
   const rnd = (a, b) => a + Math.random() * (b - a);
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  const topOf = (surface, u) => Math.min(ht[surface][Math.floor(u / BIN)] || 0, MAXH);
+  const topOf = (surface, u) => ht[surface][Math.floor(u / BIN)] || 0;
   // The card's top edge in screen space, projected through its real 3D transform.
   const geom = (now) => {
     if (now - Gt < 10) return G;
@@ -1800,7 +1800,7 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
     if (surface === "card") { const g = geom(performance.now()); if (!g) return; u = uOf(g, x); } else u = Math.min(Math.max(x, 0), W);
     const b = Math.floor(u / BIN), cur = ht[surface][b] || 0;
     ht[surface][b] = cur + r * 1.8;
-    R.push({ surface, u, vu: 0, off: Math.min(cur, MAXH), r, a, tw: rnd(0, 6.28), k: rnd(.8, 1.25), dir: Math.random() < .5 ? -1 : 1, pop: 0, fade: 0 });
+    R.push({ surface, u, vu: 0, off: cur, r, a, tw: rnd(0, 6.28), k: rnd(.8, 1.25), dir: Math.random() < .5 ? -1 : 1, pop: 0, fade: 0 });
     if (R.length > MAXR) { const o = R.find((q) => !q.pop && !q.fade); if (o) o.fade = performance.now(); }
     kick();
   };
@@ -1843,7 +1843,11 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
       const isCard = p.surface === "card"; if (isCard && !g) continue;
       const lim = isCard ? g.w : W, acc = nc[p.surface], d = p.r * 1.8;
       p.vu = isCard ? (p.vu + sl * p.k) * (sl ? .96 : .8) : p.vu * .8;
-      if ((acc[Math.floor(p.u / BIN)] || 0) + d > MAXH) { const hp = ht[p.surface], b = Math.floor(p.u / BIN), l = hp[b - 1] || 0, rr = hp[b + 1] || 0; p.vu += (l < rr ? -1 : rr < l ? 1 : p.dir) * .25; }
+      { // a pile can grow without limit, but a column much taller than its neighbours rolls grains sideways (natural slope)
+        const hp = ht[p.surface], nb = Math.ceil(lim / BIN), b = Math.floor(p.u / BIN);
+        const nh = (k) => k < 0 || k >= nb ? (isCard ? 0 : Infinity) : (hp[k] || 0), l = nh(b - 1), rr = nh(b + 1);
+        if ((acc[b] || 0) + d > Math.min(l, rr) + REPOSE) p.vu += (l < rr ? -1 : rr < l ? 1 : p.dir) * .25;
+      }
       p.u += p.vu;
       if (isCard && (p.u < 0 || p.u > lim)) { // over the edge: a falling grain again
         const e = p.u < 0 ? 0 : lim, sp = p.vu * g.s, o = p.off + p.r;
@@ -1852,7 +1856,7 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
       }
       if (!isCard) { if (p.u < 0) { p.u = 0; p.vu = Math.abs(p.vu) * .2; } else if (p.u > lim) { p.u = lim; p.vu = -Math.abs(p.vu) * .2; } }
       const b2 = Math.floor(p.u / BIN), base = acc[b2] || 0; acc[b2] = base + d;
-      p.off += (Math.min(base, MAXH) - p.off) * .3;
+      p.off += (base - p.off) * .3;
     }
     ht = { card: g ? nc.card : ht.card, floor: nc.floor };
     for (let i = R.length - 1; i >= 0; i--) {
