@@ -1264,6 +1264,33 @@ body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
 
 .corner-audio-indicator svg{display:block;width:1em;height:1em}
 .volume-popover svg{flex:0 0 auto;width:15px;height:15px}
+
+.hero-ind[title="Mobile"] svg{width:auto;height:76%}
+.hero-ind[title="Desktop"] svg{width:100%;height:100%}
+.vsep{opacity:.55;font-weight:300;margin:0 1px}
+.vpro{font-weight:500;letter-spacing:.06em}
+.hero-links a{position:relative}
+.hero-links a::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);padding:6px 11px;border-radius:999px;white-space:nowrap;font-size:12px;font-weight:500;line-height:1;letter-spacing:.06em;color:#fff;background:rgba(12,13,19,.6);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transform:translate(-50%,6px) scale(.9);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.hero-links a:hover::after,.hero-links a:focus-visible::after{opacity:1;transform:translate(-50%,0) scale(1)}
+
+@media(max-width:560px){
+main.page{padding:14px 10px!important;min-height:100dvh}
+.hero{width:100%;gap:10px;padding:14px 14px 44px;border-radius:22px;align-items:flex-start}
+.hero-left{width:84px;gap:6px}
+.hero-avatar{width:64px}
+.hero-left .hero-loc{white-space:normal;justify-content:center;text-align:center;flex-wrap:wrap;gap:3px;font-size:10px;line-height:1.35;letter-spacing:.03em}
+.hero-loc svg{width:1.2em;height:1.2em}
+.hero-text{gap:5px}
+.hero-badges{gap:5px}
+.hero-badge{width:20px;height:20px}
+.hero-name{font-size:clamp(22px,7.2vw,30px)}
+.hero-intro{font-size:11px;min-height:3.4em;letter-spacing:.03em;line-height:1.55}
+.hero-links{gap:12px!important}
+.hero-links a{--sz:22px}
+.hero>.hero-links{right:14px;bottom:12px}
+.hero>.hero-visits{left:14px;bottom:13px;font-size:11px;gap:5px}
+main.page .footer{margin-top:18px!important;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -1294,12 +1321,12 @@ body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
 <h1 class="hero-name" id="heroName">HIMA_NONE SAY</h1>
 <p class="hero-intro" aria-live="off"><span id="introText"></span><span class="caret" id="caret">|</span></p>
 </div>
-<div class="hero-visits" title="Visitors" aria-label="Visitors"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z"/></svg><span id="visitCount">0</span></div>
+<div class="hero-visits" title="Visitors"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z"/></svg><span id="visitCount">0</span><span class="vsep" aria-hidden="true">|</span><span class="vpro">he / him</span></div>
 <nav class="hero-links" aria-label="Social links">
-<a href="https://discord.com/users/1476940336919085149" target="_blank" rel="noopener noreferrer" aria-label="Discord profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z"/></svg></a>
-<a href="https://www.instagram.com/leo_leoleo234?jplx=MXZsdXhmMTE4bWRhNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3z"/></svg></a>
-<a href="https://www.tiktok.com/@iwasleoa?_r=1&amp;_t=ZS-9Bxar8v5rRF" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
-<a href="https://youtu.be/g33LSGLwLzo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://media.discordapp.net/stickers/1217112512374505613.png?size=160" alt="" loading="eager" referrerpolicy="no-referrer"></a>
+<a href="https://discord.com/users/1476940336919085149" target="_blank" rel="noopener noreferrer" aria-label="Discord profile" data-tip="discord user"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z"/></svg></a>
+<a href="https://www.instagram.com/leo_leoleo234?jplx=MXZsdXhmMTE4bWRhNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tip="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3z"/></svg></a>
+<a href="https://www.tiktok.com/@iwasleoa?_r=1&amp;_t=ZS-9Bxar8v5rRF" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-tip="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+<a href="https://youtu.be/g33LSGLwLzo" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-tip="youtube"><img src="https://media.discordapp.net/stickers/1217112512374505613.png?size=160" alt="" loading="eager" referrerpolicy="no-referrer"></a>
 </nav>
 </section>
 <div class="content-grid" hidden>
@@ -1452,11 +1479,22 @@ body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
         lastFrame = timestamp;
 
         context.clearRect(0, 0, width, height);
+        const cardEl = document.getElementById("heroCard");
+        const cr = window.dustSettle && cardEl && document.body.classList.contains("is-live") ? cardEl.getBoundingClientRect() : null;
 
         for (const p of particles) {
+          const prevY = p.y;
           p.y += p.speed;
           p.x += p.drift + Math.sin(timestamp * .00045 + p.phase) * .22;
 
+          if (window.dustSettle) {
+            const onCard = cr && prevY < cr.top && p.y >= cr.top && p.x > cr.left + 24 && p.x < cr.right - 24;
+            const onFloor = p.y >= height - p.radius - 1;
+            if ((onCard && Math.random() < .45) || (onFloor && Math.random() < .6)) {
+              window.dustSettle(p.x, onCard ? "card" : "floor", p.radius, Math.max(.55, p.opacity));
+              p.y = height + 6;
+            } else if (onFloor) { p.y = height + 6; }
+          }
           if (p.y > height + 5) {
             p.y = -5;
             p.x = Math.random() * width;
@@ -1624,43 +1662,359 @@ body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
 })();
 </script>
 <script>
-// White sparkles that crumble off the cursor while it moves.
+// White dust: cursor sparkles + snow fall, pile up on the card's top edge and the screen bottom, and burst away on click.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas");
   c.setAttribute("aria-hidden", "true");
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000";
   document.body.appendChild(c);
-  const ctx = c.getContext("2d"); let dpr = 1, W = 0, H = 0;
+  const ctx = c.getContext("2d"), card = document.getElementById("heroCard");
+  let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
-  const P = []; let lx = null, ly = null, raf = 0;
+  const F = [], R = [], rip = [], heights = { floor: {}, card: {} }, MAXF = 260, MAXR = 520;
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const spawn = (x, y, n) => { for (let k = 0; k < n; k++) P.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), vx: rnd(-.5, .5), vy: rnd(-.6, .2), g: rnd(.035, .075), r: rnd(1, 2.6), life: 0, max: rnd(70, 130), tw: rnd(0, 6.28) }); if (P.length > 260) P.splice(0, P.length - 260); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  const rect = () => card && document.body.classList.contains("is-live") ? card.getBoundingClientRect() : null;
+  const pos = (p, rc) => p.surface === "floor" ? { x: p.ox, y: H - p.off - p.r } : rc ? { x: rc.left + p.ox, y: rc.top - p.off - p.r } : null;
+  const draw = (x, y, r) => {
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    if (r > 1.1) { const g = ctx.globalAlpha; ctx.globalAlpha = g * .2; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 6.2832); ctx.fill(); ctx.globalAlpha = g; }
+  };
+  const settle = (x, surface, r, a) => {
+    const rc = surface === "card" ? rect() : null; if (surface === "card" && !rc) return;
+    const h = heights[surface], b = Math.round(x / 3), off = Math.min(h[b] || 0, 12);
+    h[b] = (h[b] || 0) + r * .5; h[b - 1] = (h[b - 1] || 0) + r * .25; h[b + 1] = (h[b + 1] || 0) + r * .25;
+    R.push({ surface, ox: rc ? x - rc.left : x, off, r, a, tw: rnd(0, 6.28), pop: 0, fade: 0 });
+    if (R.length > MAXR) { const o = R.find((q) => !q.pop && !q.fade); if (o) o.fade = performance.now(); }
+    kick();
+  };
+  window.dustSettle = settle;
+  const spawn = (x, y, n) => {
+    for (let k = 0; k < n; k++) F.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), vx: rnd(-.6, .6), vy: rnd(-.7, .1), g: rnd(.03, .06), r: rnd(1, 2.6), a: rnd(.75, 1), ph: rnd(0, 6.28) });
+    if (F.length > MAXF) F.splice(0, F.length - MAXF);
+  };
   addEventListener("pointermove", (e) => {
     if (lx !== null) { const d = Math.hypot(e.clientX - lx, e.clientY - ly); if (d > 3) spawn(e.clientX, e.clientY, Math.min(3, 1 + (d / 24 | 0))); }
-    lx = e.clientX; ly = e.clientY; if (!raf) raf = requestAnimationFrame(loop);
+    lx = e.clientX; ly = e.clientY; kick();
   }, { passive: true });
   addEventListener("pointerleave", () => { lx = ly = null; });
-  function loop() {
+  // click: a shockwave pops every resting dot outward, growing and fading
+  addEventListener("pointerdown", (e) => {
+    const now = performance.now(), rc = rect();
+    for (const p of R) {
+      if (p.pop) continue; const q = pos(p, rc); if (!q) continue;
+      const d = Math.hypot(q.x - e.clientX, q.y - e.clientY), ang = Math.atan2(q.y - e.clientY, q.x - e.clientX) + rnd(-.6, .6);
+      p.pop = now + Math.min(d * .55, 420); p.dx = Math.cos(ang); p.dy = Math.sin(ang);
+      p.dist = rnd(26, 76) + Math.max(0, 1 - d / 380) * 40; p.dur = rnd(520, 820);
+    }
+    heights.floor = {}; heights.card = {};
+    rip.push({ x: e.clientX, y: e.clientY, t: now }); kick();
+  }, { passive: true });
+  function loop(now) {
     ctx.clearRect(0, 0, W, H);
-    for (let i = P.length - 1; i >= 0; i--) {
-      const p = P[i]; p.life++; p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy;
-      const t = p.life / p.max; if (t >= 1 || p.y > H + 10) { P.splice(i, 1); continue; }
-      const a = (1 - t) * (.65 + .35 * Math.sin(p.tw + p.life * .3));
-      ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(255,255,255,.9)"; ctx.shadowBlur = 6;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 - t * .4), 0, 6.2832); ctx.fill();
+    const rc = rect();
+    for (let i = F.length - 1; i >= 0; i--) {
+      const p = F[i], py = p.y;
+      p.vy = Math.min(p.vy + p.g, 2.6); p.vx *= .985; p.x += p.vx + Math.sin(now * .003 + p.ph) * .18; p.y += p.vy;
+      const land = rc && py < rc.top && p.y >= rc.top && p.x > rc.left + 24 && p.x < rc.right - 24 ? "card" : p.y >= H - p.r - 1 ? "floor" : null;
+      if (land) { F.splice(i, 1); settle(p.x, land, p.r, p.a); continue; }
+      ctx.globalAlpha = p.a * (.7 + .3 * Math.sin(p.ph + now * .012)); draw(p.x, p.y, p.r);
+    }
+    for (let i = R.length - 1; i >= 0; i--) {
+      const p = R[i], q = pos(p, rc); if (!q) continue;
+      let { x, y } = q, r = p.r, a = p.a * (.82 + .18 * Math.sin(p.tw + now * .002));
+      if (p.pop) {
+        const t = (now - p.pop) / p.dur; if (t >= 1) { R.splice(i, 1); continue; }
+        if (t > 0) { const e = 1 - Math.pow(1 - t, 3); x += p.dx * p.dist * e; y += p.dy * p.dist * e - 10 * e; r *= 1 + 1.5 * e; a *= Math.pow(1 - t, 1.6); }
+      } else if (p.fade) { const t = (now - p.fade) / 600; if (t >= 1) { R.splice(i, 1); continue; } a *= 1 - t; }
+      ctx.globalAlpha = Math.max(0, a); draw(x, y, r);
+    }
+    for (let i = rip.length - 1; i >= 0; i--) {
+      const t = (now - rip[i].t) / 650; if (t >= 1) { rip.splice(i, 1); continue; }
+      ctx.globalAlpha = .35 * (1 - t); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(rip[i].x, rip[i].y, 6 + 90 * (1 - Math.pow(1 - t, 3)), 0, 6.2832); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    raf = P.length ? requestAnimationFrame(loop) : 0;
+    raf = F.length || R.length || rip.length ? requestAnimationFrame(loop) : 0;
   }
 })();
 </script>
-<!-- oneko cursor pet: adryd325/oneko.js -->
-<script
-  src="https://cdn.jsdelivr.net/gh/adryd325/oneko.js@14bab15a755d0e35cd4ae19c931d96d306f99f42/oneko.js"
-  data-cat="https://cdn.jsdelivr.net/gh/adryd325/oneko.js@14bab15a755d0e35cd4ae19c931d96d306f99f42/oneko.gif"
-  defer
-></script>
+<!-- oneko cursor pet: adryd325/oneko.js (inlined, follows mouse and touch) -->
+<script>
+// oneko.js: https://github.com/adryd325/oneko.js
+
+(function oneko() {
+  const isReducedMotion =
+    window.matchMedia(`(prefers-reduced-motion: reduce)`) === true ||
+    window.matchMedia(`(prefers-reduced-motion: reduce)`).matches === true;
+
+
+  const nekoEl = document.createElement("div");
+  const listeners = new AbortController();
+  let persistPosition = true;
+
+  let nekoPosX = 32;
+  let nekoPosY = 32;
+  
+  let mousePosX = 0;
+  let mousePosY = 0;
+
+  let frameCount = 0;
+  let idleTime = 0;
+  let idleAnimation = null;
+  let idleAnimationFrame = 0;
+
+  const nekoSpeed = 10;
+  const spriteSets = {
+    idle: [[-3, -3]],
+    alert: [[-7, -3]],
+    scratchSelf: [
+      [-5, 0],
+      [-6, 0],
+      [-7, 0],
+    ],
+    scratchWallN: [
+      [0, 0],
+      [0, -1],
+    ],
+    scratchWallS: [
+      [-7, -1],
+      [-6, -2],
+    ],
+    scratchWallE: [
+      [-2, -2],
+      [-2, -3],
+    ],
+    scratchWallW: [
+      [-4, 0],
+      [-4, -1],
+    ],
+    tired: [[-3, -2]],
+    sleeping: [
+      [-2, 0],
+      [-2, -1],
+    ],
+    N: [
+      [-1, -2],
+      [-1, -3],
+    ],
+    NE: [
+      [0, -2],
+      [0, -3],
+    ],
+    E: [
+      [-3, 0],
+      [-3, -1],
+    ],
+    SE: [
+      [-5, -1],
+      [-5, -2],
+    ],
+    S: [
+      [-6, -3],
+      [-7, -2],
+    ],
+    SW: [
+      [-5, -3],
+      [-6, -1],
+    ],
+    W: [
+      [-4, -2],
+      [-4, -3],
+    ],
+    NW: [
+      [-1, 0],
+      [-1, -1],
+    ],
+  };
+
+  function init() {
+    let nekoFile = "data:image/gif;base64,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"
+    const curScript = document.currentScript
+    if (curScript && curScript.dataset.cat) {
+      nekoFile = curScript.dataset.cat
+    }
+    if (curScript && curScript.dataset.persistPosition) {
+      if (curScript.dataset.persistPosition === "") {
+        persistPosition = true;
+      } else {
+        persistPosition = JSON.parse(curScript.dataset.persistPosition.toLowerCase());
+      }
+    }
+  
+    if (persistPosition) {
+      let storedNeko = null; try { storedNeko = JSON.parse(window.localStorage.getItem("oneko")); } catch (e) {}
+      if (storedNeko !== null) {
+        nekoPosX = storedNeko.nekoPosX;
+        nekoPosY = storedNeko.nekoPosY;
+        mousePosX = storedNeko.mousePosX;
+        mousePosY = storedNeko.mousePosY;
+        frameCount = storedNeko.frameCount;
+        idleTime = storedNeko.idleTime;
+        idleAnimation = storedNeko.idleAnimation;
+        idleAnimationFrame = storedNeko.idleAnimationFrame;
+        nekoEl.style.backgroundPosition = storedNeko.bgPos;
+      }
+    }
+  
+    nekoEl.id = "oneko";
+    nekoEl.ariaHidden = true;
+    nekoEl.style.width = "32px";
+    nekoEl.style.height = "32px";
+    nekoEl.style.position = "fixed";
+    nekoEl.style.pointerEvents = "none";
+    nekoEl.style.imageRendering = "pixelated";
+    nekoEl.style.left = `${nekoPosX - 16}px`;
+    nekoEl.style.top = `${nekoPosY - 16}px`;
+    nekoEl.style.zIndex = 2147483647;
+
+    nekoEl.style.backgroundImage = `url(${nekoFile})`;
+    if (!nekoEl.style.backgroundPosition) nekoEl.style.backgroundPosition = "-96px -96px";
+    
+    document.body.appendChild(nekoEl);
+
+    ["pointermove", "pointerdown"].forEach((ev) => document.addEventListener(ev, function (event) {
+      mousePosX = event.clientX;
+      mousePosY = event.clientY;
+    }, { signal: listeners.signal }));
+    
+    if (persistPosition) {
+      window.addEventListener("beforeunload", function (event) {
+        try { window.localStorage.setItem("oneko", JSON.stringify({
+          nekoPosX: nekoPosX,
+          nekoPosY: nekoPosY,
+          mousePosX: mousePosX,
+          mousePosY: mousePosY,
+          frameCount: frameCount,
+          idleTime: idleTime,
+          idleAnimation: idleAnimation,
+          idleAnimationFrame: idleAnimationFrame,
+          bgPos: nekoEl.style.backgroundPosition
+        })); } catch (e) {}
+      }, { signal: listeners.signal });
+    }
+    
+    if (isReducedMotion) return; // keep the cat visible but still
+    const interval = setInterval(() => {
+      // Stops execution if the neko element is removed from DOM
+      if (!nekoEl.isConnected) {
+        clearInterval(interval);
+        listeners.abort();
+        return;
+      }
+      frame();
+    }, 100);
+  }
+
+  function setSprite(name, frame) {
+    const sprite = spriteSets[name][frame % spriteSets[name].length];
+    nekoEl.style.backgroundPosition = `${sprite[0] * 32}px ${sprite[1] * 32}px`;
+  }
+
+  function resetIdleAnimation() {
+    idleAnimation = null;
+    idleAnimationFrame = 0;
+  }
+
+  function idle() {
+    idleTime += 1;
+
+    // every ~ 20 seconds
+    if (
+      idleTime > 10 &&
+      Math.floor(Math.random() * 200) == 0 &&
+      idleAnimation == null
+    ) {
+      let avalibleIdleAnimations = ["sleeping", "scratchSelf"];
+      if (nekoPosX < 32) {
+        avalibleIdleAnimations.push("scratchWallW");
+      }
+      if (nekoPosY < 32) {
+        avalibleIdleAnimations.push("scratchWallN");
+      }
+      if (nekoPosX > window.innerWidth - 32) {
+        avalibleIdleAnimations.push("scratchWallE");
+      }
+      if (nekoPosY > window.innerHeight - 32) {
+        avalibleIdleAnimations.push("scratchWallS");
+      }
+      idleAnimation =
+        avalibleIdleAnimations[
+          Math.floor(Math.random() * avalibleIdleAnimations.length)
+        ];
+    }
+
+    switch (idleAnimation) {
+      case "sleeping":
+        if (idleAnimationFrame < 8) {
+          setSprite("tired", 0);
+          break;
+        }
+        setSprite("sleeping", Math.floor(idleAnimationFrame / 4));
+        if (idleAnimationFrame > 192) {
+          resetIdleAnimation();
+        }
+        break;
+      case "scratchWallN":
+      case "scratchWallS":
+      case "scratchWallE":
+      case "scratchWallW":
+      case "scratchSelf":
+        setSprite(idleAnimation, idleAnimationFrame);
+        if (idleAnimationFrame > 9) {
+          resetIdleAnimation();
+        }
+        break;
+      default:
+        setSprite("idle", 0);
+        return;
+    }
+    idleAnimationFrame += 1;
+  }
+
+  function frame() {
+    frameCount += 1;
+    const diffX = nekoPosX - mousePosX;
+    const diffY = nekoPosY - mousePosY;
+    const distance = Math.sqrt(diffX ** 2 + diffY ** 2);
+
+    if (distance < nekoSpeed || distance < 48) {
+      idle();
+      return;
+    }
+
+    idleAnimation = null;
+    idleAnimationFrame = 0;
+
+    if (idleTime > 1) {
+      setSprite("alert", 0);
+      // count down after being alerted before moving
+      idleTime = Math.min(idleTime, 7);
+      idleTime -= 1;
+      return;
+    }
+
+    let direction;
+    direction = diffY / distance > 0.5 ? "N" : "";
+    direction += diffY / distance < -0.5 ? "S" : "";
+    direction += diffX / distance > 0.5 ? "W" : "";
+    direction += diffX / distance < -0.5 ? "E" : "";
+    setSprite(direction, frameCount);
+
+    nekoPosX -= (diffX / distance) * nekoSpeed;
+    nekoPosY -= (diffY / distance) * nekoSpeed;
+
+    nekoPosX = Math.min(Math.max(16, nekoPosX), window.innerWidth - 16);
+    nekoPosY = Math.min(Math.max(16, nekoPosY), window.innerHeight - 16);
+
+    nekoEl.style.left = `${nekoPosX - 16}px`;
+    nekoEl.style.top = `${nekoPosY - 16}px`;
+  }
+
+  init();
+})();
+
+</script>
 </body>
 </html>
