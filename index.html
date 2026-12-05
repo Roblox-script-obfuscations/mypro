@@ -1872,14 +1872,14 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
     ctx.beginPath(); ctx.moveTo(hx, hy + rh * .05 - w / 2); ctx.lineTo(hx + L, hy + rh * .2); ctx.lineTo(hx, hy + rh * .05 + w / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
   };
   const eyes = (hx, hy, rh, p) => { ctx.fillStyle = "#14161c"; for (const dx of [-.34, .3]) { ctx.beginPath(); ctx.arc(hx + rh * dx, hy - rh * .3, rh * .09 * p, 0, 6.2832); ctx.fill(); } };
-  const bucket = (hx, hy, rh, drop, wob) => { // tilted bucket hat
-    ctx.save(); ctx.translate(hx - rh * .05, hy - rh * .86 + drop); ctx.rotate(-.32 + wob);
-    const tw = rh * 1.15, bw = rh * .9, bh = rh * .95, gr = ctx.createLinearGradient(-tw / 2, 0, tw / 2, 0);
+  const bucket = (hx, hy, rh, drop, wob) => { // bucket worn upside down like a hat, tilted
+    ctx.save(); ctx.translate(hx - rh * .05, hy - rh * .95 + drop); ctx.rotate(-.32 + wob);
+    const tw = rh * 1.2, bw = rh * .9, bh = rh * .95, gr = ctx.createLinearGradient(-tw / 2, 0, tw / 2, 0);
     gr.addColorStop(0, "#7e8fa6"); gr.addColorStop(.5, "#b0bccc"); gr.addColorStop(1, "#6a7a90");
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(-tw / 2, -bh / 2); ctx.lineTo(tw / 2, -bh / 2); ctx.lineTo(bw / 2, bh / 2); ctx.lineTo(-bw / 2, bh / 2); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#d6dde8"; ctx.beginPath(); ctx.ellipse(0, -bh / 2, tw / 2, rh * .12, 0, 0, 6.2832); ctx.fill();
-    ctx.fillStyle = "#4b586b"; ctx.beginPath(); ctx.ellipse(0, -bh / 2, tw * .41, rh * .075, 0, 0, 6.2832); ctx.fill();
-    ctx.strokeStyle = "rgba(0,0,0,.2)"; ctx.lineWidth = rh * .05; ctx.beginPath(); ctx.moveTo(-tw * .43, -bh * .05); ctx.lineTo(tw * .43, -bh * .05); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(-bw / 2, -bh / 2); ctx.lineTo(bw / 2, -bh / 2); ctx.lineTo(tw / 2, bh / 2); ctx.lineTo(-tw / 2, bh / 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#9aa8bb"; ctx.beginPath(); ctx.ellipse(0, -bh / 2, bw / 2, rh * .08, 0, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.2)"; ctx.lineWidth = rh * .05; ctx.beginPath(); ctx.moveTo(-bw * .46, -bh * .05); ctx.lineTo(bw * .46, -bh * .05); ctx.stroke();
+    ctx.strokeStyle = "#d6dde8"; ctx.lineWidth = rh * .1; ctx.beginPath(); ctx.ellipse(0, bh / 2, tw / 2, rh * .11, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
   };
   const balls = [], fly = [];
   let held = null, mx = 0, my = 0, mvx = 0, mvy = 0;
@@ -1947,7 +1947,7 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
         const h = b.head, c = Math.cos(ang), s = Math.sin(ang), rh = h.r, t = now - b.t0;
         const hx = h.ex * c + h.ey * s, hy = -(b.r + rh * .8) + (-h.ex * s + h.ey * c);
         ball(hx, hy, rh, 10);
-        scarf(hx, hy, rh, eo(cl((t - 150) / 450)), now);
+        scarf(hx, hy + rh * .3, rh, eo(cl((t - 150) / 450)), now);
         nose(hx, hy, rh, eb(cl((t - 450) / 350)));
         eyes(hx, hy, rh, eo(cl((t - 600) / 250)));
         if (t > 850) bucket(hx, hy, rh, -rh * 2.4 * (1 - eo(cl((t - 850) / 500))), t > 1350 ? Math.exp(-(t - 1350) / 260) * Math.cos((t - 1350) * .014) * .3 : 0);
