@@ -1346,6 +1346,35 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
 </style>
 </head>
 <body>
+<script>
+// Anti-copy deterrent: blocks right-click / inspect shortcuts and blanks the page when DevTools is detected.
+// Set PROTECT = false while editing or testing locally.
+(() => {
+  const PROTECT = true;
+  if (!PROTECT) return;
+  let dead = false;
+  const kill = () => {
+    if (dead) return; dead = true;
+    try { document.querySelectorAll("video,audio").forEach((m) => m.pause()); } catch (e) {}
+    try { window.stop(); } catch (e) {}
+    document.documentElement.innerHTML = '<head><meta charset="utf-8"><title></title></head><body style="margin:0;background:#000"></body>';
+    location.replace("about:blank");
+  };
+  addEventListener("contextmenu", (e) => e.preventDefault());
+  addEventListener("dragstart", (e) => { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
+  addEventListener("keydown", (e) => {
+    const k = (e.key || "").toLowerCase(), c = e.ctrlKey || e.metaKey;
+    const one = k.length === 1;
+    if (e.key === "F12" || (c && e.shiftKey && one && "ijckme".includes(k)) || (c && e.altKey && one && "iju".includes(k)) || (c && one && (k === "u" || k === "s"))) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  // 1) a debugger statement only pauses while DevTools is open, so a long gap means it is open
+  const trap = () => { const t = performance.now(); (function () {}).constructor("debugger")(); if (performance.now() - t > 300) kill(); };
+  setInterval(trap, 700);
+  // 2) the console only reads this property while it is open and printing the element
+  const bait = new Image(); Object.defineProperty(bait, "id", { get() { kill(); return ""; } });
+  setInterval(() => { console.debug(bait); }, 1000);
+})();
+</script>
 <video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://www.image2url.com/r2/default/videos/1796453222005-51bf8e53-f186-4103-bc87-4d8901bab6ce.mp4" type="video/mp4"><source src="https://i.imgur.com/Nbi1sen.mp4" type="video/mp4"></video>
 <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-label="Enter profile">
   <button class="entry-button" id="enterSite" type="button">Click Here</button>
