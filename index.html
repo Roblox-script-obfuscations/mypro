@@ -1219,7 +1219,7 @@ body.is-live .hero-intro{animation:fadeIn .6s ease 1.9s forwards}
 main.page .footer{margin-top:44px!important}
 @media(max-width:560px){.hero{gap:14px}.hero-intro{min-height:3.4em}}
 @media(prefers-reduced-motion:reduce){.hero-avatar,.hero-badge,.hero-name .ch,.hero-intro{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}.hero-avatar::after{display:none}.caret{animation:none}}
-.hero{position:relative;padding:clamp(20px,3.4vw,38px);border-radius:28px;border:1px solid rgba(255,255,255,.26);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;opacity:0}
+.hero{position:relative;padding:clamp(20px,3.4vw,38px);border-radius:28px;border:1px solid rgba(255,255,255,.26);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 55%,rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(calc(var(--ry,0deg) * .35));will-change:transform;opacity:0}
 body.is-live .hero{animation:fadeIn 1s ease .05s forwards}
 .card-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 1s ease;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),rgba(255,255,255,.07) 38%,transparent 62%)}
 .hero.is-hover .card-glare{opacity:1}
@@ -1325,6 +1325,7 @@ main.page .footer{margin-top:18px!important;font-size:11px}
 <nav class="hero-links" aria-label="Social links">
 <a href="https://discord.com/users/1476940336919085149" target="_blank" rel="noopener noreferrer" aria-label="Discord profile" data-tip="discord user"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z"/></svg></a>
 <a href="https://www.instagram.com/leo_leoleo234?jplx=MXZsdXhmMTE4bWRhNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tip="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3z"/></svg></a>
+<a href="https://github.com/Roblox-script-obfuscations" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
 <a href="https://www.tiktok.com/@iwasleoa?_r=1&amp;_t=ZS-9Bxar8v5rRF" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-tip="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
 <a href="https://youtu.be/g33LSGLwLzo" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-tip="youtube"><img src="https://media.discordapp.net/stickers/1217112512374505613.png?size=160" alt="" loading="eager" referrerpolicy="no-referrer"></a>
 </nav>
@@ -1488,7 +1489,7 @@ main.page .footer{margin-top:18px!important;font-size:11px}
           p.x += p.drift + Math.sin(timestamp * .00045 + p.phase) * .22;
 
           if (window.dustSettle) {
-            const onCard = cr && prevY < cr.top && p.y >= cr.top && p.x > cr.left + 24 && p.x < cr.right - 24;
+            const onCard = !!(window.dustCross && window.dustCross(p.x, prevY, p.y));
             const onFloor = p.y >= height - p.radius - 1;
             if ((onCard && Math.random() < .45) || (onFloor && Math.random() < .6)) {
               window.dustSettle(p.x, onCard ? "card" : "floor", p.radius, Math.max(.55, p.opacity));
@@ -1662,7 +1663,7 @@ main.page .footer{margin-top:18px!important;font-size:11px}
 })();
 </script>
 <script>
-// White dust: cursor sparkles + snow fall, pile up on the card's top edge and the screen bottom, and burst away on click.
+// White dust: cursor sparkles + snow fall and pile on the card's top edge (tilting with the card, spilling over the sides when crowded or tilted) and on the screen bottom; click pops nearby dots.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas");
@@ -1670,23 +1671,50 @@ main.page .footer{margin-top:18px!important;font-size:11px}
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000";
   document.body.appendChild(c);
   const ctx = c.getContext("2d"), card = document.getElementById("heroCard");
-  let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null;
+  let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null, G = null, Gt = -1e9, cnt = {};
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
-  const F = [], R = [], rip = [], heights = { floor: {}, card: {} }, MAXF = 260, MAXR = 520, POP_R = 100;
+  const F = [], R = [], rip = [], floorH = {};
+  const MAXF = 260, MAXR = 520, POP_R = 100, BIN = 4, STEP = 1.8, MAXL = 5, MU = .035;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  const rect = () => card && document.body.classList.contains("is-live") ? card.getBoundingClientRect() : null;
-  const pos = (p, rc) => p.surface === "floor" ? { x: p.ox, y: H - p.off - p.r } : rc ? { x: rc.left + p.ox, y: rc.top - p.off - p.r } : null;
+  // The card's top edge in screen space, projected through its real 3D transform.
+  const geom = (now) => {
+    if (now - Gt < 10) return G;
+    Gt = now; G = null;
+    if (!card || !document.body.classList.contains("is-live")) return null;
+    const w = card.offsetWidth, h = card.offsetHeight; if (!w) return null;
+    const t = getComputedStyle(card).transform, M = t && t !== "none" ? new DOMMatrix(t) : new DOMMatrix();
+    const pt = (x, y) => { const q = M.transformPoint(new DOMPoint(x, y, 0, 1)); return { x: q.x / q.w, y: q.y / q.w }; };
+    const a = pt(-w / 2, -h / 2), b = pt(w / 2, -h / 2), d = pt(w / 2, h / 2), e = pt(-w / 2, h / 2), rc = card.getBoundingClientRect();
+    const cx = rc.left - Math.min(a.x, b.x, d.x, e.x), cy = rc.top - Math.min(a.y, b.y, d.y, e.y);
+    const TL = { x: cx + a.x, y: cy + a.y }, TR = { x: cx + b.x, y: cy + b.y }, dx = TR.x - TL.x, dy = TR.y - TL.y, Ls = Math.hypot(dx, dy) || 1;
+    return (G = { TL, TR, w, s: Ls / w, tx: dx / Ls, ty: dy / Ls, nx: dy / Ls, ny: -dx / Ls });
+  };
+  const uOf = (g, x) => (x - g.TL.x) / (g.TR.x - g.TL.x || 1) * g.w;
+  const yE = (g, x) => { const dx = g.TR.x - g.TL.x; return Math.abs(dx) < 1 ? g.TL.y : g.TL.y + (x - g.TL.x) * (g.TR.y - g.TL.y) / dx; };
+  const crossG = (g, x, py, y) => {
+    if (!g) return false; const u = uOf(g, x); if (u < 14 || u > g.w - 14) return false;
+    const line = yE(g, x) - Math.min(cnt[Math.floor(u / BIN)] || 0, MAXL) * STEP;
+    return py < line && y >= line;
+  };
+  window.dustCross = (x, py, y) => crossG(geom(performance.now()), x, py, y);
+  const pos = (p, g) => p.surface === "floor" ? { x: p.ox, y: H - p.off - p.r } : g ? { x: g.TL.x + g.tx * p.u * g.s + g.nx * (p.off + p.r * .8), y: g.TL.y + g.ty * p.u * g.s + g.ny * (p.off + p.r * .8) } : null;
   const draw = (x, y, r) => {
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
     if (r > 1.1) { const g = ctx.globalAlpha; ctx.globalAlpha = g * .2; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 6.2832); ctx.fill(); ctx.globalAlpha = g; }
   };
   const settle = (x, surface, r, a) => {
-    const rc = surface === "card" ? rect() : null; if (surface === "card" && !rc) return;
-    const h = heights[surface], b = Math.round(x / 3), off = Math.min(h[b] || 0, 12);
-    h[b] = (h[b] || 0) + r * .5; h[b - 1] = (h[b - 1] || 0) + r * .25; h[b + 1] = (h[b + 1] || 0) + r * .25;
-    R.push({ surface, bin: b, ox: rc ? x - rc.left : x, off, r, a, tw: rnd(0, 6.28), pop: 0, fade: 0 });
+    const base = { r, a, tw: rnd(0, 6.28), pop: 0, fade: 0 };
+    if (surface === "card") {
+      const g = geom(performance.now()); if (!g) return;
+      const u = uOf(g, x), bi = Math.floor(u / BIN), off = Math.min(cnt[bi] || 0, MAXL) * STEP; cnt[bi] = (cnt[bi] || 0) + 1;
+      R.push({ ...base, surface, u, vu: 0, off, k: rnd(.8, 1.25), dir: Math.random() < .5 ? -1 : 1 });
+    } else {
+      const b = Math.round(x / 3), off = Math.min(floorH[b] || 0, 12);
+      floorH[b] = (floorH[b] || 0) + r * .5; floorH[b - 1] = (floorH[b - 1] || 0) + r * .25; floorH[b + 1] = (floorH[b + 1] || 0) + r * .25;
+      R.push({ ...base, surface, ox: x, bin: b, off });
+    }
     if (R.length > MAXR) { const o = R.find((q) => !q.pop && !q.fade); if (o) o.fade = performance.now(); }
     kick();
   };
@@ -1700,31 +1728,48 @@ main.page .footer{margin-top:18px!important;font-size:11px}
     lx = e.clientX; ly = e.clientY; kick();
   }, { passive: true });
   addEventListener("pointerleave", () => { lx = ly = null; });
-  // click: a shockwave pops every resting dot outward, growing and fading
+  // click: only dots near the click pop outward, growing and fading
   addEventListener("pointerdown", (e) => {
-    const now = performance.now(), rc = rect();
+    const now = performance.now(), g = geom(now);
     for (const p of R) {
-      if (p.pop) continue; const q = pos(p, rc); if (!q) continue;
-      const d = Math.hypot(q.x - e.clientX, q.y - e.clientY); if (d > POP_R) continue; // only dots near the click
+      if (p.pop) continue; const q = pos(p, g); if (!q) continue;
+      const d = Math.hypot(q.x - e.clientX, q.y - e.clientY); if (d > POP_R) continue;
       const ang = Math.atan2(q.y - e.clientY, q.x - e.clientX) + rnd(-.6, .6);
-      p.pop = now + d * 1.2; p.dx = Math.cos(ang); p.dy = Math.sin(ang);
-      p.dist = rnd(22, 58) + (1 - d / POP_R) * 26; p.dur = rnd(450, 700);
-      const h = heights[p.surface]; for (const [k, v] of [[p.bin, p.r * .5], [p.bin - 1, p.r * .25], [p.bin + 1, p.r * .25]]) h[k] = Math.max(0, (h[k] || 0) - v);
+      p.pop = now + d * 1.2; p.dx = Math.cos(ang); p.dy = Math.sin(ang); p.dist = rnd(22, 58) + (1 - d / POP_R) * 26; p.dur = rnd(450, 700);
+      if (p.surface === "floor") for (const [k, v] of [[p.bin, p.r * .5], [p.bin - 1, p.r * .25], [p.bin + 1, p.r * .25]]) floorH[k] = Math.max(0, (floorH[k] || 0) - v);
     }
     rip.push({ x: e.clientX, y: e.clientY, t: now }); kick();
   }, { passive: true });
   function loop(now) {
     ctx.clearRect(0, 0, W, H);
-    const rc = rect();
+    let g = geom(now);
     for (let i = F.length - 1; i >= 0; i--) {
       const p = F[i], py = p.y;
       p.vy = Math.min(p.vy + p.g, 2.6); p.vx *= .985; p.x += p.vx + Math.sin(now * .003 + p.ph) * .18; p.y += p.vy;
-      const land = rc && py < rc.top && p.y >= rc.top && p.x > rc.left + 24 && p.x < rc.right - 24 ? "card" : p.y >= H - p.r - 1 ? "floor" : null;
+      const land = crossG(g, p.x, py, p.y) ? "card" : p.y >= H - p.r - 1 ? "floor" : null;
       if (land) { F.splice(i, 1); settle(p.x, land, p.r, p.a); continue; }
       ctx.globalAlpha = p.a * (.7 + .3 * Math.sin(p.ph + now * .012)); draw(p.x, p.y, p.r);
     }
+    g = geom(now);
+    if (g) { // grains on the card: slide down the tilted edge, spill when a spot is crowded
+      const sl = Math.abs(g.ty) > MU ? (g.ty - Math.sign(g.ty) * MU) * 5 : 0, nc = {};
+      for (let i = 0; i < R.length; i++) {
+        const p = R[i]; if (p.surface !== "card" || p.pop || p.fade) continue;
+        p.vu = (p.vu + sl * p.k) * (sl ? .96 : .8);
+        const b = Math.floor(p.u / BIN), lvl = nc[b] || 0; nc[b] = lvl + 1;
+        if (lvl >= MAXL) { const l = cnt[b - 1] || 0, rr = cnt[b + 1] || 0; p.vu += (l < rr ? -1 : rr < l ? 1 : p.dir) * .2; }
+        p.u += p.vu;
+        if (p.u < 0 || p.u > g.w) { // over the edge: becomes a falling grain again
+          const e = p.u < 0 ? 0 : g.w, sp = p.vu * g.s, o = p.off + p.r;
+          F.push({ x: g.TL.x + g.tx * e * g.s + g.nx * o, y: g.TL.y + g.ty * e * g.s + g.ny * o, vx: g.tx * sp + (p.u < 0 ? -.4 : .4), vy: g.ty * sp + .3, g: rnd(.03, .06), r: p.r, a: p.a, ph: rnd(0, 6.28) });
+          R.splice(i, 1); i--; continue;
+        }
+        p.off += (Math.min(lvl, MAXL) * STEP - p.off) * .3;
+      }
+      cnt = nc;
+    }
     for (let i = R.length - 1; i >= 0; i--) {
-      const p = R[i], q = pos(p, rc); if (!q) continue;
+      const p = R[i], q = pos(p, g); if (!q) continue;
       let { x, y } = q, r = p.r, a = p.a * (.82 + .18 * Math.sin(p.tw + now * .002));
       if (p.pop) {
         const t = (now - p.pop) / p.dur; if (t >= 1) { R.splice(i, 1); continue; }
