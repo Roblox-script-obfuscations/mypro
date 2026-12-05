@@ -1574,7 +1574,7 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
 
           if (window.dustSettle) {
             const onCard = !!(window.dustCross && window.dustCross(p.x, prevY, p.y));
-            const onFloor = p.y >= height - p.radius - 1;
+            const onFloor = p.y >= height - p.radius - (window.dustTop ? window.dustTop(p.x) : 0) - 1;
             if ((onCard && Math.random() < .45) || (onFloor && Math.random() < .6)) {
               window.dustSettle(p.x, onCard ? "card" : "floor", p.radius, Math.max(.55, p.opacity));
               p.y = height + 6;
@@ -1751,7 +1751,8 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
 })();
 </script>
 <script>
-// White dust: cursor sparkles + snow fall and pile on the card's top edge (tilting with the card, spilling over the sides when crowded or tilted) and on the screen bottom; click pops nearby dots.
+// White dust: cursor sparkles + snow fall and STACK (grain on grain) on the card's top edge and the screen bottom.
+// On the card they tilt with it, slide off when tilted and spill over the sides when a spot is full; click pops nearby dots.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas");
@@ -1759,13 +1760,14 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000";
   document.body.appendChild(c);
   const ctx = c.getContext("2d"), card = document.getElementById("heroCard");
-  let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null, G = null, Gt = -1e9, cnt = {};
+  let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null, G = null, Gt = -1e9, ht = { card: {}, floor: {} };
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
-  const F = [], R = [], rip = [], floorH = {};
-  const MAXF = 260, MAXR = 520, POP_R = 100, BIN = 4, STEP = 1.8, MAXL = 5, MU = .035;
+  const F = [], R = [], rip = [];
+  const MAXR = 2000, POP_R = 100, BIN = 4, MAXH = 14, MU = .035; // F (falling grains) is never trimmed
   const rnd = (a, b) => a + Math.random() * (b - a);
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  const topOf = (surface, u) => Math.min(ht[surface][Math.floor(u / BIN)] || 0, MAXH);
   // The card's top edge in screen space, projected through its real 3D transform.
   const geom = (now) => {
     if (now - Gt < 10) return G;
@@ -1783,36 +1785,32 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
   const yE = (g, x) => { const dx = g.TR.x - g.TL.x; return Math.abs(dx) < 1 ? g.TL.y : g.TL.y + (x - g.TL.x) * (g.TR.y - g.TL.y) / dx; };
   const crossG = (g, x, py, y) => {
     if (!g) return false; const u = uOf(g, x); if (u < 14 || u > g.w - 14) return false;
-    const line = yE(g, x) - Math.min(cnt[Math.floor(u / BIN)] || 0, MAXL) * STEP;
+    const line = yE(g, x) - topOf("card", u);
     return py < line && y >= line;
   };
   window.dustCross = (x, py, y) => crossG(geom(performance.now()), x, py, y);
-  const pos = (p, g) => p.surface === "floor" ? { x: p.ox, y: H - p.off - p.r } : g ? { x: g.TL.x + g.tx * p.u * g.s + g.nx * (p.off + p.r * .8), y: g.TL.y + g.ty * p.u * g.s + g.ny * (p.off + p.r * .8) } : null;
+  window.dustTop = (x) => topOf("floor", Math.min(Math.max(x, 0), W));
+  const pos = (p, g) => p.surface === "floor" ? { x: p.u, y: H - p.off - p.r } : g ? { x: g.TL.x + g.tx * p.u * g.s + g.nx * (p.off + p.r), y: g.TL.y + g.ty * p.u * g.s + g.ny * (p.off + p.r) } : null;
   const draw = (x, y, r) => {
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
-    if (r > 1.1) { const g = ctx.globalAlpha; ctx.globalAlpha = g * .2; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 6.2832); ctx.fill(); ctx.globalAlpha = g; }
+    if (r > 1.8) { const g = ctx.globalAlpha; ctx.globalAlpha = g * .2; ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, 6.2832); ctx.fill(); ctx.globalAlpha = g; }
   };
   const settle = (x, surface, r, a) => {
-    const base = { r, a, tw: rnd(0, 6.28), pop: 0, fade: 0 };
-    if (surface === "card") {
-      const g = geom(performance.now()); if (!g) return;
-      const u = uOf(g, x), bi = Math.floor(u / BIN), off = Math.min(cnt[bi] || 0, MAXL) * STEP; cnt[bi] = (cnt[bi] || 0) + 1;
-      R.push({ ...base, surface, u, vu: 0, off, k: rnd(.8, 1.25), dir: Math.random() < .5 ? -1 : 1 });
-    } else {
-      const b = Math.round(x / 3), off = Math.min(floorH[b] || 0, 12);
-      floorH[b] = (floorH[b] || 0) + r * .5; floorH[b - 1] = (floorH[b - 1] || 0) + r * .25; floorH[b + 1] = (floorH[b + 1] || 0) + r * .25;
-      R.push({ ...base, surface, ox: x, bin: b, off });
-    }
+    let u;
+    if (surface === "card") { const g = geom(performance.now()); if (!g) return; u = uOf(g, x); } else u = Math.min(Math.max(x, 0), W);
+    const b = Math.floor(u / BIN), cur = ht[surface][b] || 0;
+    ht[surface][b] = cur + r * 1.8;
+    R.push({ surface, u, vu: 0, off: Math.min(cur, MAXH), r, a, tw: rnd(0, 6.28), k: rnd(.8, 1.25), dir: Math.random() < .5 ? -1 : 1, pop: 0, fade: 0 });
     if (R.length > MAXR) { const o = R.find((q) => !q.pop && !q.fade); if (o) o.fade = performance.now(); }
     kick();
   };
   window.dustSettle = settle;
-  const spawn = (x, y, n) => {
-    for (let k = 0; k < n; k++) F.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), vx: rnd(-.6, .6), vy: rnd(-.7, .1), g: rnd(.03, .06), r: rnd(1, 2.6), a: rnd(.75, 1), ph: rnd(0, 6.28) });
-    if (F.length > MAXF) F.splice(0, F.length - MAXF);
-  };
+  const spawn = (x, y, n) => { for (let k = 0; k < n; k++) F.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), vx: rnd(-.6, .6), vy: rnd(-.7, .1), g: rnd(.03, .06), r: rnd(1, 2.6), a: rnd(.75, 1), ph: rnd(0, 6.28) }); };
   addEventListener("pointermove", (e) => {
-    if (lx !== null) { const d = Math.hypot(e.clientX - lx, e.clientY - ly); if (d > 3) spawn(e.clientX, e.clientY, Math.min(3, 1 + (d / 24 | 0))); }
+    if (lx !== null) { // fast strokes are filled in along the path so nothing is skipped
+      const d = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (d > 3) { const n = Math.min(10, 1 + (d / 22 | 0)); for (let k = 1; k <= n; k++) spawn(lx + (e.clientX - lx) * k / n, ly + (e.clientY - ly) * k / n, 1); }
+    }
     lx = e.clientX; ly = e.clientY; kick();
   }, { passive: true });
   addEventListener("pointerleave", () => { lx = ly = null; });
@@ -1824,7 +1822,6 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
       const d = Math.hypot(q.x - e.clientX, q.y - e.clientY); if (d > POP_R) continue;
       const ang = Math.atan2(q.y - e.clientY, q.x - e.clientX) + rnd(-.6, .6);
       p.pop = now + d * 1.2; p.dx = Math.cos(ang); p.dy = Math.sin(ang); p.dist = rnd(22, 58) + (1 - d / POP_R) * 26; p.dur = rnd(450, 700);
-      if (p.surface === "floor") for (const [k, v] of [[p.bin, p.r * .5], [p.bin - 1, p.r * .25], [p.bin + 1, p.r * .25]]) floorH[k] = Math.max(0, (floorH[k] || 0) - v);
     }
     rip.push({ x: e.clientX, y: e.clientY, t: now }); kick();
   }, { passive: true });
@@ -1834,28 +1831,30 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
     for (let i = F.length - 1; i >= 0; i--) {
       const p = F[i], py = p.y;
       p.vy = Math.min(p.vy + p.g, 2.6); p.vx *= .985; p.x += p.vx + Math.sin(now * .003 + p.ph) * .18; p.y += p.vy;
-      const land = crossG(g, p.x, py, p.y) ? "card" : p.y >= H - p.r - 1 ? "floor" : null;
+      const land = crossG(g, p.x, py, p.y) ? "card" : p.y >= H - p.r - topOf("floor", Math.min(Math.max(p.x, 0), W)) ? "floor" : null;
       if (land) { F.splice(i, 1); settle(p.x, land, p.r, p.a); continue; }
       ctx.globalAlpha = p.a * (.7 + .3 * Math.sin(p.ph + now * .012)); draw(p.x, p.y, p.r);
     }
     g = geom(now);
-    if (g) { // grains on the card: slide down the tilted edge, spill when a spot is crowded
-      const sl = Math.abs(g.ty) > MU ? (g.ty - Math.sign(g.ty) * MU) * 5 : 0, nc = {};
-      for (let i = 0; i < R.length; i++) {
-        const p = R[i]; if (p.surface !== "card" || p.pop || p.fade) continue;
-        p.vu = (p.vu + sl * p.k) * (sl ? .96 : .8);
-        const b = Math.floor(p.u / BIN), lvl = nc[b] || 0; nc[b] = lvl + 1;
-        if (lvl >= MAXL) { const l = cnt[b - 1] || 0, rr = cnt[b + 1] || 0; p.vu += (l < rr ? -1 : rr < l ? 1 : p.dir) * .2; }
-        p.u += p.vu;
-        if (p.u < 0 || p.u > g.w) { // over the edge: becomes a falling grain again
-          const e = p.u < 0 ? 0 : g.w, sp = p.vu * g.s, o = p.off + p.r;
-          F.push({ x: g.TL.x + g.tx * e * g.s + g.nx * o, y: g.TL.y + g.ty * e * g.s + g.ny * o, vx: g.tx * sp + (p.u < 0 ? -.4 : .4), vy: g.ty * sp + .3, g: rnd(.03, .06), r: p.r, a: p.a, ph: rnd(0, 6.28) });
-          R.splice(i, 1); i--; continue;
-        }
-        p.off += (Math.min(lvl, MAXL) * STEP - p.off) * .3;
+    // resting grains: stack in columns, slide on a tilted card, roll sideways when a column is full
+    const sl = g && Math.abs(g.ty) > MU ? (g.ty - Math.sign(g.ty) * MU) * 5 : 0, nc = { card: {}, floor: {} };
+    for (let i = 0; i < R.length; i++) {
+      const p = R[i]; if (p.pop || p.fade) continue;
+      const isCard = p.surface === "card"; if (isCard && !g) continue;
+      const lim = isCard ? g.w : W, acc = nc[p.surface], d = p.r * 1.8;
+      p.vu = isCard ? (p.vu + sl * p.k) * (sl ? .96 : .8) : p.vu * .8;
+      if ((acc[Math.floor(p.u / BIN)] || 0) + d > MAXH) { const hp = ht[p.surface], b = Math.floor(p.u / BIN), l = hp[b - 1] || 0, rr = hp[b + 1] || 0; p.vu += (l < rr ? -1 : rr < l ? 1 : p.dir) * .25; }
+      p.u += p.vu;
+      if (isCard && (p.u < 0 || p.u > lim)) { // over the edge: a falling grain again
+        const e = p.u < 0 ? 0 : lim, sp = p.vu * g.s, o = p.off + p.r;
+        F.push({ x: g.TL.x + g.tx * e * g.s + g.nx * o, y: g.TL.y + g.ty * e * g.s + g.ny * o, vx: g.tx * sp + (p.u < 0 ? -.4 : .4), vy: g.ty * sp + .3, g: rnd(.03, .06), r: p.r, a: p.a, ph: rnd(0, 6.28) });
+        R.splice(i, 1); i--; continue;
       }
-      cnt = nc;
+      if (!isCard) { if (p.u < 0) { p.u = 0; p.vu = Math.abs(p.vu) * .2; } else if (p.u > lim) { p.u = lim; p.vu = -Math.abs(p.vu) * .2; } }
+      const b2 = Math.floor(p.u / BIN), base = acc[b2] || 0; acc[b2] = base + d;
+      p.off += (Math.min(base, MAXH) - p.off) * .3;
     }
+    ht = { card: g ? nc.card : ht.card, floor: nc.floor };
     for (let i = R.length - 1; i >= 0; i--) {
       const p = R[i], q = pos(p, g); if (!q) continue;
       let { x, y } = q, r = p.r, a = p.a * (.82 + .18 * Math.sin(p.tw + now * .002));
