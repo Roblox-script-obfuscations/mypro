@@ -1761,7 +1761,8 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
 </script>
 <script>
 // White dust: cursor sparkles + snow fall and STACK (grain on grain) on the card's top edge and the screen bottom.
-// On the card they tilt with it, slide off when tilted and spill over the sides when a spot is full; click pops nearby dots.
+// On the card they tilt with it, slide off when tilted; a pile can grow without a height limit but keeps a natural slope.
+// Click = pop nearby dots. Hold right (or hold left) = rake nearby snow into an irregular clump that follows the cursor; release to let it fall.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas");
@@ -1770,9 +1771,10 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
   document.body.appendChild(c);
   const ctx = c.getContext("2d"), card = document.getElementById("heroCard");
   let dpr = 1, W = 0, H = 0, raf = 0, lx = null, ly = null, G = null, Gt = -1e9, ht = { card: {}, floor: {} };
+  let gat = null, mx = 0, my = 0;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
-  const F = [], R = [], rip = [];
+  const F = [], R = [], rip = [], clump = [];
   const MAXR = 5000, POP_R = 100, BIN = 4, REPOSE = 3, MU = .035; // no height cap; only the slope of a pile is limited. F (falling grains) is never trimmed
   const rnd = (a, b) => a + Math.random() * (b - a);
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
@@ -1816,159 +1818,61 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
   window.dustSettle = settle;
   const spawn = (x, y, n) => { for (let k = 0; k < n; k++) F.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), vx: rnd(-.6, .6), vy: rnd(-.7, .1), g: rnd(.03, .06), r: rnd(1, 2.6), a: rnd(.75, 1), ph: rnd(0, 6.28) }); };
   addEventListener("pointermove", (e) => {
-    mx = e.clientX; my = e.clientY; mvx = e.movementX || 0; mvy = e.movementY || 0;
-    if (lx !== null) { // fast strokes are filled in along the path so nothing is skipped
+    mx = e.clientX; my = e.clientY;
+    if (lx !== null && !(gat && gat.active)) { // fast strokes are filled in along the path so nothing is skipped
       const d = Math.hypot(e.clientX - lx, e.clientY - ly);
       if (d > 3) { const n = Math.min(10, 1 + (d / 22 | 0)); for (let k = 1; k <= n; k++) spawn(lx + (e.clientX - lx) * k / n, ly + (e.clientY - ly) * k / n, 1); }
     }
     lx = e.clientX; ly = e.clientY; kick();
   }, { passive: true });
   addEventListener("pointerleave", () => { lx = ly = null; });
-  // click: only dots near the click pop outward, growing and fading
-  addEventListener("pointerdown", (e) => {
-    const now = performance.now(), g = geom(now);
-    mx = e.clientX; my = e.clientY;
-    if (e.button === 2) { if (!held) { held = { st: "held", r: 0, x: mx, y: my, vx: 0, vy: 0 }; balls.push(held); } kick(); return; }
-    if (e.button !== 0) return;
-    for (const b of balls) { // left-click on a snowball / snowman removes it
-      if (b.pop || b.st === "held") continue; const hp = b.head ? headPos(b, geom(now)) : null;
-      if (Math.hypot(e.clientX - b.x, e.clientY - b.y) < b.r || (hp && Math.hypot(e.clientX - hp.x, e.clientY - hp.y) < hp.r)) b.pop = now;
-    }
+  addEventListener("contextmenu", (e) => e.preventDefault());
+  // short left click: only dots near the click pop outward, growing and fading
+  const popAt = (x, y, now) => {
+    const g = geom(now);
     for (const p of R) {
       if (p.pop) continue; const q = pos(p, g); if (!q) continue;
-      const d = Math.hypot(q.x - e.clientX, q.y - e.clientY); if (d > POP_R) continue;
-      const ang = Math.atan2(q.y - e.clientY, q.x - e.clientX) + rnd(-.6, .6);
+      const d = Math.hypot(q.x - x, q.y - y); if (d > POP_R) continue;
+      const ang = Math.atan2(q.y - y, q.x - x) + rnd(-.6, .6);
       p.pop = now + d * 1.2; p.dx = Math.cos(ang); p.dy = Math.sin(ang); p.dist = rnd(22, 58) + (1 - d / POP_R) * 26; p.dur = rnd(450, 700);
     }
-    rip.push({ x: e.clientX, y: e.clientY, t: now }); kick();
-  }, { passive: true });
-  addEventListener("contextmenu", (e) => e.preventDefault());
-  const release = () => {
-    if (!held) return; const b = held; held = null;
-    if (b.r < 5) { balls.splice(balls.indexOf(b), 1); return; }
-    b.st = "fall"; b.surf = null; b.vx = Math.max(-8, Math.min(8, mvx * .35)); b.vy = Math.max(-4, Math.min(6, mvy * .35));
+    rip.push({ x, y, t: now }); kick();
   };
-  addEventListener("pointerup", (e) => { if (e.button === 2) release(); });
-  addEventListener("pointercancel", release); addEventListener("blur", release);
-
-  // ---- snowballs: hold right mouse to gather snow into a ball; stack two to make a snowman ----
-  const cl = (v) => Math.min(1, Math.max(0, v)), eo = (v) => 1 - Math.pow(1 - v, 3), eb = (v) => 1 + 2.7 * Math.pow(v - 1, 3) + 1.7 * Math.pow(v - 1, 2);
-  const upOf = (b, g) => b.st === "rest" && b.surf === "card" && g ? { x: g.nx, y: g.ny } : { x: 0, y: -1 };
-  const headPos = (b, g) => { const u = upOf(b, g), d = b.r + b.head.r * .8; return { x: b.x + u.x * d + b.head.ex, y: b.y + u.y * d + b.head.ey, r: b.head.r }; };
-  const ball = (x, y, r, blur) => {
-    const gr = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
-    gr.addColorStop(0, "#fff"); gr.addColorStop(.65, "#eaf1fa"); gr.addColorStop(1, "#bccbe0");
-    ctx.fillStyle = gr; ctx.shadowColor = "rgba(255,255,255,.5)"; ctx.shadowBlur = blur; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0;
+  // hold right (immediately) or left (after a short hold / drag) to rake snow into a clump
+  const start = (btn, active) => {
+    if (gat) return;
+    gat = { btn, active, t0: performance.now(), sx: mx, sy: my, lx: mx, ly: my, vx: 0, vy: 0, rx: rnd(.8, 1.35), ry: rnd(.6, 1.1), rot: rnd(0, 3.14), p1: rnd(0, 6.28), p2: rnd(0, 6.28) };
+    kick();
   };
-  const scarf = (hx, hy, rh, p, now) => { // striped muffler around the neck + swaying tail
-    const R0 = rh * .9, w = rh * .36 * p, a0 = .08 * Math.PI, a1 = .92 * Math.PI, N = 8, cols = ["#e23b3b", "#fff6ee"];
-    ctx.lineCap = "butt"; ctx.lineWidth = w + 2; ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.arc(hx, hy, R0, a0, a1); ctx.stroke();
-    for (let i = 0; i < N; i++) { ctx.strokeStyle = cols[i % 2]; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(hx, hy, R0, a0 + (a1 - a0) * i / N, a0 + (a1 - a0) * (i + 1) / N + .01); ctx.stroke(); }
-    ctx.save(); ctx.translate(hx + Math.cos(a0 + .12) * R0, hy + Math.sin(a0 + .12) * R0); ctx.rotate(-.12 + Math.sin(now * .003) * .09);
-    const tw = w * .9, th = rh * p; for (let i = 0; i < 4; i++) { ctx.fillStyle = cols[i % 2]; ctx.fillRect(-tw / 2, i * th / 4, tw, th / 4 + .5); } ctx.restore();
+  const release = (cancel) => {
+    if (!gat) return; const gt = gat; gat = null;
+    if (!gt.active) { if (!cancel && gt.btn === 0) popAt(gt.sx, gt.sy, performance.now()); return; }
+    const cv = (v) => Math.max(-8, Math.min(8, v));
+    for (const k of clump) F.push({ x: k.x, y: k.y, vx: cv(gt.vx) * .4 + rnd(-.3, .3), vy: cv(gt.vy) * .4 + rnd(-.3, .2), g: rnd(.03, .06), r: k.r, a: k.a, ph: k.ph });
+    clump.length = 0; kick();
   };
-  const nose = (hx, hy, rh, p) => { // carrot in the middle of the head
-    const L = rh * .95 * p, w = rh * .22; ctx.fillStyle = "#ff8a1f"; ctx.strokeStyle = "#d4620a"; ctx.lineWidth = Math.max(.6, rh * .035); ctx.lineJoin = "round";
-    ctx.beginPath(); ctx.moveTo(hx, hy + rh * .05 - w / 2); ctx.lineTo(hx + L, hy + rh * .2); ctx.lineTo(hx, hy + rh * .05 + w / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-  };
-  const eyes = (hx, hy, rh, p) => { ctx.fillStyle = "#14161c"; for (const dx of [-.34, .3]) { ctx.beginPath(); ctx.arc(hx + rh * dx, hy - rh * .3, rh * .09 * p, 0, 6.2832); ctx.fill(); } };
-  const bucket = (hx, hy, rh, drop, wob) => { // bucket worn upside down like a hat, tilted
-    ctx.save(); ctx.translate(hx - rh * .2, hy - rh * 1.12 + drop); ctx.rotate(-.32 + wob);
-    const tw = rh * 1.2, bw = rh * .9, bh = rh * .95, gr = ctx.createLinearGradient(-tw / 2, 0, tw / 2, 0);
-    gr.addColorStop(0, "#7e8fa6"); gr.addColorStop(.5, "#b0bccc"); gr.addColorStop(1, "#6a7a90");
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(-bw / 2, -bh / 2); ctx.lineTo(bw / 2, -bh / 2); ctx.lineTo(tw / 2, bh / 2); ctx.lineTo(-tw / 2, bh / 2); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#9aa8bb"; ctx.beginPath(); ctx.ellipse(0, -bh / 2, bw / 2, rh * .08, 0, 0, 6.2832); ctx.fill();
-    ctx.strokeStyle = "rgba(0,0,0,.2)"; ctx.lineWidth = rh * .05; ctx.beginPath(); ctx.moveTo(-bw * .46, -bh * .05); ctx.lineTo(bw * .46, -bh * .05); ctx.stroke();
-    ctx.strokeStyle = "#d6dde8"; ctx.lineWidth = rh * .1; ctx.beginPath(); ctx.ellipse(0, bh / 2, tw / 2, rh * .11, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
-  };
-  const balls = [], fly = [];
-  let held = null, mx = 0, my = 0, mvx = 0, mvy = 0;
-  const stepBalls = (now, g) => {
-    for (let i = balls.length - 1; i >= 0; i--) {
-      const b = balls[i];
-      if (b.pop) { if (now - b.pop > 450) balls.splice(i, 1); continue; }
-      if (b.st === "held") { b.x += (mx - b.x) * .35; b.y += (my - b.y) * .35; continue; }
-      if (b.head) { b.head.ex *= .8; b.head.ey *= .8; }
-      if (b.st === "fall") {
-        const py = b.y; b.vy = Math.min(b.vy + .4, 16); b.x += b.vx; b.y += b.vy; b.vx *= .995;
-        let hit = false;
-        for (const S of balls) { // land on / roll off other snowballs
-          if (S === b || S.st !== "rest" || S.pop) continue;
-          const cs = [[S.x, S.y, S.r, true]]; if (S.head) { const h = headPos(S, g); cs.push([h.x, h.y, h.r, false]); }
-          for (const [cx, cy, cr, body] of cs) {
-            const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || .001; if (d >= b.r + cr) continue;
-            const nx = dx / d, ny = dy / d;
-            if (body && !S.head && !b.head && ny < -.8 && Math.abs(nx) < .55) { // centred on top: it's a snowman
-              const u = upOf(S, g), dd = S.r + b.r * .8;
-              S.head = { r: b.r, ex: b.x - (S.x + u.x * dd), ey: b.y - (S.y + u.y * dd) }; S.t0 = now; balls.splice(i, 1); hit = true; break;
-            }
-            b.x = cx + nx * (b.r + cr); b.y = cy + ny * (b.r + cr);
-            b.vx += (Math.abs(nx) < .05 ? (Math.random() < .5 ? -1 : 1) : Math.sign(nx)) * (1 + Math.abs(b.vy) * .12); b.vy *= .3; hit = true; break;
-          }
-          if (hit) break;
-        }
-        if (hit) continue;
-        if (g) {
-          const u = uOf(g, b.x), line = yE(g, b.x) - topOf("card", u);
-          if (u > 14 && u < g.w - 14 && py + b.r <= line + 2 && b.y + b.r >= line) {
-            if (b.vy > 5) { b.vy *= -.28; b.y = line - b.r; continue; }
-            b.st = "rest"; b.surf = "card"; b.u = u; b.vu = 0; b.off = topOf("card", u); b.k = rnd(.8, 1.2); continue;
-          }
-        }
-        const fy = H - topOf("floor", Math.min(Math.max(b.x, 0), W));
-        if (b.y + b.r >= fy) {
-          if (b.vy > 5) { b.vy *= -.28; b.y = fy - b.r; continue; }
-          b.st = "rest"; b.surf = "floor"; b.u = Math.min(Math.max(b.x, b.r), W - b.r); b.off = H - b.y - b.r; continue;
-        }
-        if (b.x < -200 || b.x > W + 200) balls.splice(i, 1);
-        continue;
-      }
-      if (b.surf === "floor") { b.off += (topOf("floor", b.u) - b.off) * .2; b.x = b.u; b.y = H - b.off - b.r; }
-      else if (g) { // on the card: tilts with it, slides off when tilted
-        const sl = Math.abs(g.ty) > MU ? (g.ty - Math.sign(g.ty) * MU) * 5 : 0;
-        b.vu = (b.vu + sl * b.k * .6) * (sl ? .97 : .7); b.u += b.vu;
-        if (b.u < 0 || b.u > g.w) {
-          const e = b.u < 0 ? 0 : g.w, sp = b.vu * g.s; b.st = "fall"; b.surf = null;
-          b.x = g.TL.x + g.tx * e * g.s + g.nx * (b.off + b.r); b.y = g.TL.y + g.ty * e * g.s + g.ny * (b.off + b.r);
-          b.vx = g.tx * sp + (b.u < 0 ? -.5 : .5); b.vy = g.ty * sp + .5; continue;
-        }
-        b.off += (topOf("card", b.u) - b.off) * .2;
-        b.x = g.TL.x + g.tx * b.u * g.s + g.nx * (b.off + b.r); b.y = g.TL.y + g.ty * b.u * g.s + g.ny * (b.off + b.r);
-      }
-    }
-  };
-  const drawBalls = (now, g) => {
-    for (const b of balls) {
-      if (b.st === "held" && b.r < 2) { ctx.globalAlpha = .3 + .15 * Math.sin(now * .01); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(b.x, b.y, 8, 0, 6.2832); ctx.stroke(); continue; }
-      const pt = b.pop ? cl((now - b.pop) / 450) : 0, sc = 1 + .4 * eo(pt), ang = b.st === "rest" && b.surf === "card" && g ? Math.atan2(g.ty, g.tx) : 0;
-      ctx.save(); ctx.globalAlpha = 1 - pt; ctx.translate(b.x, b.y); ctx.scale(sc, sc); ctx.rotate(ang);
-      ball(0, 0, b.st === "held" ? b.r * (1 + .03 * Math.sin(now * .02)) : b.r, b.st === "held" ? 22 : 10);
-      if (b.head) {
-        const h = b.head, c = Math.cos(ang), s = Math.sin(ang), rh = h.r, t = now - b.t0;
-        const hx = h.ex * c + h.ey * s, hy = -(b.r + rh * .8) + (-h.ex * s + h.ey * c);
-        ball(hx, hy, rh, 10);
-        { // three coal buttons down the body, sized to it and kept below the scarf
-          const y1 = Math.max(hy + rh * 1.2 + b.r * .14, -b.r * .15), y3 = Math.max(b.r * .62, y1 + b.r * .2), bp = eb(cl((t - 700) / 300));
-          ctx.fillStyle = "#14161c"; for (const y of [y1, (y1 + y3) / 2, y3]) { ctx.beginPath(); ctx.arc(0, y, Math.max(1, b.r * .075) * bp, 0, 6.2832); ctx.fill(); }
-        }
-        scarf(hx, hy + rh * .95, rh, eo(cl((t - 150) / 450)), now);
-        nose(hx, hy, rh, eb(cl((t - 450) / 350)));
-        eyes(hx, hy, rh, eo(cl((t - 600) / 250)));
-        if (t > 850) bucket(hx, hy, rh, -rh * 2.4 * (1 - eo(cl((t - 850) / 500))), t > 1350 ? Math.exp(-(t - 1350) / 260) * Math.cos((t - 1350) * .014) * .3 : 0);
-      }
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-  };
-
+  addEventListener("pointerdown", (e) => { mx = e.clientX; my = e.clientY; if (e.button === 2) start(2, true); else if (e.button === 0) start(0, false); }, { passive: true });
+  addEventListener("pointerup", (e) => { if (gat && ((e.button === 2 && gat.btn === 2) || (e.button === 0 && gat.btn === 0))) release(false); });
+  addEventListener("pointercancel", () => release(true)); addEventListener("blur", () => release(true));
   function loop(now) {
     ctx.clearRect(0, 0, W, H);
     let g = geom(now);
-    if (held) { // gather nearby snow into the held ball
-      const reach = 70 + held.r * 1.5, bx = held.x, by = held.y;
-      for (let i = F.length - 1; i >= 0; i--) { const p = F[i]; if (Math.hypot(p.x - bx, p.y - by) < reach) { fly.push({ x: p.x, y: p.y, r: p.r, a: p.a }); F.splice(i, 1); } }
+    if (gat) {
+      gat.vx = gat.vx * .7 + (mx - gat.lx) * .3; gat.vy = gat.vy * .7 + (my - gat.ly) * .3; gat.lx = mx; gat.ly = my;
+      if (!gat.active && gat.btn === 0 && (now - gat.t0 > 220 || Math.hypot(mx - gat.sx, my - gat.sy) > 8)) gat.active = true;
+    }
+    if (gat && gat.active) { // rake nearby snow into an irregular, lumpy clump around the cursor
+      const reach = Math.min(230, 90 + Math.sqrt(clump.length) * 3.2);
+      const add = (x, y, r, a) => {
+        if (clump.length >= 1800) return;
+        const th = rnd(0, 6.2832), lobe = 1 + .28 * Math.sin(3 * th + gat.p1) + .16 * Math.sin(5 * th + gat.p2);
+        const rho = Math.sqrt(Math.random()) * (5 + Math.sqrt(clump.length + 1) * 2.3) * lobe;
+        const ox = Math.cos(th) * rho * gat.rx, oy = Math.sin(th) * rho * gat.ry, cs = Math.cos(gat.rot), sn = Math.sin(gat.rot);
+        clump.push({ x, y, ox: ox * cs - oy * sn + rnd(-1.2, 1.2), oy: ox * sn + oy * cs + rnd(-1.2, 1.2), r, a, ph: rnd(0, 6.28), k: rnd(.12, .26) });
+      };
+      for (let i = F.length - 1; i >= 0; i--) { const p = F[i]; if (Math.hypot(p.x - mx, p.y - my) < reach) { add(p.x, p.y, p.r, p.a); F.splice(i, 1); } }
       let n = 0;
-      for (let i = R.length - 1; i >= 0 && n < 40; i--) { const p = R[i]; if (p.pop || p.fade) continue; const q = pos(p, g); if (q && Math.hypot(q.x - bx, q.y - by) < reach) { fly.push({ x: q.x, y: q.y, r: p.r, a: p.a }); R.splice(i, 1); n++; } }
+      for (let i = R.length - 1; i >= 0 && n < 50; i--) { const p = R[i]; if (p.pop || p.fade) continue; const q = pos(p, g); if (q && Math.hypot(q.x - mx, q.y - my) < reach) { add(q.x, q.y, p.r, p.a); R.splice(i, 1); n++; } }
     }
     for (let i = F.length - 1; i >= 0; i--) {
       const p = F[i], py = p.y;
@@ -1978,14 +1882,14 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
       ctx.globalAlpha = p.a * (.7 + .3 * Math.sin(p.ph + now * .012)); draw(p.x, p.y, p.r);
     }
     g = geom(now);
-    // resting grains: stack in columns, slide on a tilted card, roll sideways when a column is full
+    // resting grains: stack in columns, slide on a tilted card, roll sideways when a column is much taller than its neighbours
     const sl = g && Math.abs(g.ty) > MU ? (g.ty - Math.sign(g.ty) * MU) * 5 : 0, nc = { card: {}, floor: {} };
     for (let i = 0; i < R.length; i++) {
       const p = R[i]; if (p.pop || p.fade) continue;
       const isCard = p.surface === "card"; if (isCard && !g) continue;
       const lim = isCard ? g.w : W, acc = nc[p.surface], d = p.r * 1.8;
       p.vu = isCard ? (p.vu + sl * p.k) * (sl ? .96 : .8) : p.vu * .8;
-      { // a pile can grow without limit, but a column much taller than its neighbours rolls grains sideways (natural slope)
+      {
         const hp = ht[p.surface], nb = Math.ceil(lim / BIN), b = Math.floor(p.u / BIN);
         const nh = (k) => k < 0 || k >= nb ? (isCard ? 0 : Infinity) : (hp[k] || 0), l = nh(b - 1), rr = nh(b + 1);
         if ((acc[b] || 0) + d > Math.min(l, rr) + REPOSE) p.vu += (l < rr ? -1 : rr < l ? 1 : p.dir) * .25;
@@ -2010,20 +1914,16 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
       } else if (p.fade) { const t = (now - p.fade) / 600; if (t >= 1) { R.splice(i, 1); continue; } a *= 1 - t; }
       ctx.globalAlpha = Math.max(0, a); draw(x, y, r);
     }
-    stepBalls(now, g);
-    for (let i = fly.length - 1; i >= 0; i--) {
-      const f = fly[i]; if (!held) { fly.splice(i, 1); continue; }
-      f.x += (held.x - f.x) * .22; f.y += (held.y - f.y) * .22;
-      if (Math.hypot(held.x - f.x, held.y - f.y) < Math.max(4, held.r * .55)) { held.r = Math.min(90, Math.sqrt(held.r * held.r + f.r * f.r * 3.2)); fly.splice(i, 1); continue; }
-      ctx.globalAlpha = f.a; draw(f.x, f.y, f.r);
+    for (const k of clump) { // the raked clump follows the cursor, each grain with its own lag and jiggle
+      k.x += (mx + k.ox + Math.sin(now * .008 + k.ph) * .7 - k.x) * k.k; k.y += (my + k.oy + Math.cos(now * .009 + k.ph) * .7 - k.y) * k.k;
+      ctx.globalAlpha = Math.min(1, k.a + .15); draw(k.x, k.y, k.r * 1.05);
     }
-    drawBalls(now, g);
     for (let i = rip.length - 1; i >= 0; i--) {
       const t = (now - rip[i].t) / 650; if (t >= 1) { rip.splice(i, 1); continue; }
       ctx.globalAlpha = .35 * (1 - t); ctx.lineWidth = 1.5; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(rip[i].x, rip[i].y, 6 + POP_R * .75 * (1 - Math.pow(1 - t, 3)), 0, 6.2832); ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    raf = F.length || R.length || rip.length || balls.length || fly.length ? requestAnimationFrame(loop) : 0;
+    raf = F.length || R.length || rip.length || clump.length || gat ? requestAnimationFrame(loop) : 0;
   }
 })();
 </script>
