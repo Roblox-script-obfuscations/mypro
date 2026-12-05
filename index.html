@@ -1197,7 +1197,7 @@ main.page{width:100%!important;max-width:none!important;margin:0!important;min-h
 .hero-text{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,1.2vw,12px);min-width:0}
 .hero-badges{display:flex;flex-wrap:wrap;gap:clamp(7px,1.2vw,11px)}
 .hero-badge{width:clamp(24px,3.6vw,34px);height:clamp(24px,3.6vw,34px);object-fit:contain;opacity:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
-.hero-name{margin:0;font-family:"Bloody Ghost",Impact,fantasy,sans-serif;font-weight:400;font-size:clamp(34px,7.4vw,74px);line-height:1.05;letter-spacing:.035em;color:#f7f3fa;animation:nameGlow 1.5s ease-in-out infinite alternate}
+.hero-name{margin:0;font-family:"Bloody Ghost",Impact,fantasy,sans-serif;font-weight:400;font-size:clamp(28px,5.9vw,58px);line-height:1.05;letter-spacing:.035em;color:#f7f3fa;animation:nameGlow 1.5s ease-in-out infinite alternate}
 .hero-name .ch{display:inline-block;white-space:pre;opacity:0;filter:blur(12px);transform:translateY(.55em) rotate(7deg)}
 .hero-intro{margin:0;min-height:1.7em;display:flex;flex-wrap:wrap;align-items:baseline;font-size:clamp(12px,1.9vw,16px);line-height:1.7;letter-spacing:.06em;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.7);opacity:0}
 .caret{margin-left:2px;font-weight:300;color:#fff;animation:caretBlink .8s steps(1) infinite}
@@ -1248,10 +1248,23 @@ body.is-live .hero>.hero-links{animation:fadeIn .8s ease 2.3s forwards}
 .hero-loc time{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.1em}
 body.is-live .hero-loc{animation:fadeIn .7s ease 1.1s forwards}
 @media(prefers-reduced-motion:reduce){.hero-loc{opacity:1!important;animation:none!important}}
+
+.hero-left{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vw,14px);flex:0 0 auto}
+.hero-left .hero-loc{margin-left:0}
+.hero-ind{display:grid;place-items:center}
+.hero-ind svg{display:block;flex:none}
+.hero-badges{align-items:center}
+body.is-live .hero-loc{animation-delay:1.5s}
+
+.hero-ind svg{width:100%;height:100%}
+.hero>.hero-visits{position:absolute;left:clamp(18px,2.6vw,30px);bottom:clamp(14px,2vw,22px);display:flex;align-items:center;gap:7px;font-size:clamp(12px,1.7vw,15px);font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);opacity:0}
+.hero-visits svg{width:1.45em;height:1.45em;flex:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
+body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
+@media(prefers-reduced-motion:reduce){.hero>.hero-visits{opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
-<video class="bg-video" id="bgVideo" src="https://storage.googleapis.com/store-screenapp-v2-production/files/6ab91bfb2f404b0e0ebb44bf/6b137335958eda0685be6140/video.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=GOOG1EINEQV5X2QGY62PSZMBMUR7IGGVLKNDB6ABP5GL6O6FKO76DWA2IE3SB%2F20261205%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261205T021318Z&X-Amz-Expires=21600&X-Amz-Signature=62ede9ee703a1a321716e1be9a84bef28c781e664b4a1a4054de1d84cf873447&X-Amz-SignedHeaders=host&response-content-type=video%2Fmp4&x-id=GetObject" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+<video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://www.image2url.com/r2/default/videos/1796453222005-51bf8e53-f186-4103-bc87-4d8901bab6ce.mp4" type="video/mp4"><source src="https://i.imgur.com/Nbi1sen.mp4" type="video/mp4"></video>
 <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-label="Enter profile">
   <button class="entry-button" id="enterSite" type="button">Click Here</button>
 </div>
@@ -1272,12 +1285,13 @@ body.is-live .hero-loc{animation:fadeIn .7s ease 1.1s forwards}
 <p class="eyebrow">personal space · 2026</p>
 <section class="hero" id="heroCard" aria-label="Profile">
 <div class="card-glare" aria-hidden="true"></div>
-<div class="hero-avatar"><img src="https://i.pinimg.com/736x/38/d5/e9/38d5e93eb29a903e0800f447923c6ec2.jpg" alt="Hima's profile icon" loading="eager" referrerpolicy="no-referrer"></div>
+<div class="hero-left"><div class="hero-avatar"><img src="https://i.pinimg.com/736x/38/d5/e9/38d5e93eb29a903e0800f447923c6ec2.jpg" alt="Hima's profile icon" loading="eager" referrerpolicy="no-referrer"></div><span class="hero-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12q.825 0 1.413-.587T14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12m0 10q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"></path></svg><span>Japan nagoya</span><time id="jpTime" datetime="" aria-label="Japan time">--:--</time></span></div>
 <div class="hero-text">
-<div class="hero-badges" aria-label="Badges"><img class="hero-badge" style="--i:0" src="https://cdn.discordapp.com/badge-icons/2ec2aa257c6fa9adb68c79b7b98b39a2.png" alt="Badge 1" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:1" src="https://cdn.discordapp.com/badge-icons/7c57adf7939dd1132e02cb273ac07b96.png" alt="Badge 2" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:2" src="https://cdn.discordapp.com/assets/content/c36ea3c752031ad0ea3bf32743849c0675112fd9e157543aff361c1e512024f5.svg" alt="Badge 3" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:3" src="https://badges.vencord.dev/badges/1017176847865352332/3fd771711456289ebe63bbbf01b98b8f83df25f4.webp" alt="Badge 4" loading="eager" referrerpolicy="no-referrer"><span class="hero-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12q.825 0 1.413-.587T14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12m0 10q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"></path></svg><span>Japan nagoya</span><time id="jpTime" datetime="" aria-label="Japan time">--:--</time></span></div>
+<div class="hero-badges" aria-label="Badges"><span class="hero-badge hero-ind" style="--i:0" title="Mobile"><svg aria-label="Mobile" height="17" width="17" viewBox="0 0 1000 1500" fill="#ffc04e"><path d="M 187 0 L 813 0 C 916.277 0 1000 83.723 1000 187 L 1000 1313 C 1000 1416.277 916.277 1500 813 1500 L 187 1500 C 83.723 1500 0 1416.277 0 1313 L 0 187 C 0 83.723 83.723 0 187 0 Z M 125 1000 L 875 1000 L 875 250 L 125 250 Z M 500 1125 C 430.964 1125 375 1180.964 375 1250 C 375 1319.036 430.964 1375 500 1375 C 569.036 1375 625 1319.036 625 1250 C 625 1180.964 569.036 1125 500 1125 Z"></path></svg></span><span class="hero-badge hero-ind" style="--i:1" title="Desktop"><svg aria-label="Desktop" height="20" width="20" viewBox="0 0 24 24" fill="#ffc04e"><path d="M4 2.5c-1.103 0-2 .897-2 2v11c0 1.104.897 2 2 2h7v2H7v2h10v-2h-4v-2h7c1.103 0 2-.896 2-2v-11c0-1.103-.897-2-2-2H4Zm16 2v9H4v-9h16Z"></path></svg></span><img class="hero-badge" style="--i:2" src="https://cdn.discordapp.com/badge-icons/dac8be3f227ad66655e402814c366f64.png" alt="配信" title="配信" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:3" src="https://cdn.discordapp.com/badge-icons/2ec2aa257c6fa9adb68c79b7b98b39a2.png" alt="Badge 1" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:4" src="https://cdn.discordapp.com/badge-icons/7c57adf7939dd1132e02cb273ac07b96.png" alt="Badge 2" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:5" src="https://cdn.discordapp.com/assets/content/d899474b7635326e96b66f7c923558af6e21e41c13e18e6c1d402efb434a4098.png" alt="Orbs見習い" title="Orbs見習い" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:6" src="https://cdn.discordapp.com/badge-icons/7d9ae358c8c5e118768335dbe68b4fb8.png" alt="クエスト" title="クエスト" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:7" src="https://cdn.discordapp.com/assets/content/c36ea3c752031ad0ea3bf32743849c0675112fd9e157543aff361c1e512024f5.svg" alt="Badge 3" loading="eager" referrerpolicy="no-referrer"><img class="hero-badge" style="--i:8" src="https://badges.vencord.dev/badges/1017176847865352332/3fd771711456289ebe63bbbf01b98b8f83df25f4.webp" alt="Badge 4" loading="eager" referrerpolicy="no-referrer"></div>
 <h1 class="hero-name" id="heroName">HIMA_NONE SAY</h1>
 <p class="hero-intro" aria-live="off"><span id="introText"></span><span class="caret" id="caret">|</span></p>
 </div>
+<div class="hero-visits" title="Visitors" aria-label="Visitors"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z"/></svg><span id="visitCount">0</span></div>
 <nav class="hero-links" aria-label="Social links">
 <a href="https://discord.com/users/1476940336919085149" target="_blank" rel="noopener noreferrer" aria-label="Discord profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.82 4.26a10.14 10.14 0 0 0-.53 1.1a14.66 14.66 0 0 0-4.58 0a10.14 10.14 0 0 0-.53-1.1a16 16 0 0 0-4.13 1.3a17.33 17.33 0 0 0-3 11.59a16.6 16.6 0 0 0 5.07 2.59A12.89 12.89 0 0 0 8.23 18a9.65 9.65 0 0 1-1.71-.83a3.39 3.39 0 0 0 .42-.33a11.66 11.66 0 0 0 10.12 0q.21.18.42.33a10.84 10.84 0 0 1-1.71.84a12.41 12.41 0 0 0 1.08 1.78a16.44 16.44 0 0 0 5.06-2.59a17.22 17.22 0 0 0-3-11.59a16.09 16.09 0 0 0-4.09-1.35zM8.68 14.81a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.93 1.93 0 0 1 1.8 2a1.93 1.93 0 0 1-1.8 2zm6.64 0a1.94 1.94 0 0 1-1.8-2a1.93 1.93 0 0 1 1.8-2a1.92 1.92 0 0 1 1.8 2a1.92 1.92 0 0 1-1.8 2z"/></svg></a>
 <a href="https://www.instagram.com/leo_leoleo234?jplx=MXZsdXhmMTE4bWRhNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3z"/></svg></a>
@@ -1580,6 +1594,30 @@ body.is-live .hero-loc{animation:fadeIn .7s ease 1.1s forwards}
   const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false });
   const tick = () => { const t = fmt.format(new Date()).replace(/^24/, "00"); if (el.textContent !== t) el.textContent = t; el.dateTime = t; };
   tick(); setInterval(tick, 1000);
+})();
+</script>
+<script>
+(() => {
+  const el = document.getElementById("visitCount");
+  if (!el) return;
+  const BASE = "https://abacus.jasoncameron.dev", PATH = "hima-none-bio/visits", KEY = "hima_visited_v1";
+  const call = async (op) => { const r = await fetch(`${BASE}/${op}/${PATH}`); if (!r.ok) throw new Error(r.status); return (await r.json()).value; };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (n) => {
+    if (reduced) { el.textContent = n.toLocaleString(); return; }
+    const t0 = performance.now(), D = 1500;
+    const step = (t) => { const p = Math.min(1, (t - t0) / D); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  (async () => {
+    let seen = false; try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    let v = null;
+    try { v = await call(seen ? "get" : "hit"); } catch (e) { if (seen) { try { v = await call("hit"); } catch (e2) {} } }
+    if (v == null) { el.textContent = "—"; return; }
+    if (!seen) { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+    const run = () => document.body.classList.contains("is-live") ? setTimeout(() => show(v), 2300) : setTimeout(run, 300);
+    run();
+  })();
 })();
 </script>
 <!-- oneko cursor pet: adryd325/oneko.js -->
