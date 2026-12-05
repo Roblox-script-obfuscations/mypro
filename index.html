@@ -1328,6 +1328,11 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
 @keyframes prIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:560px){.presence.has{margin-top:10px}.pr-shell{border-radius:18px}.pr-body{padding:10px 12px;gap:10px}.pr-row{gap:10px}.pr-art{width:48px;height:48px;border-radius:10px;font-size:18px}.pr-small{width:18px;height:18px;right:-4px;bottom:-4px}.pr-title{font-size:13px}.pr-sub{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.presence{opacity:1!important;transition:none}.pr-row,.pr-custom,.pr-row.spotify .pr-art,.eq i{animation:none!important}.hero-status::after{display:none}}
+
+.pr-shell{position:relative;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.pr-shell.is-hover .card-glare{opacity:1}
+.pr-body{position:relative}
+@media(prefers-reduced-motion:reduce){.pr-shell{transform:none!important}.pr-shell .card-glare{display:none}}
 </style>
 </head>
 <body>
@@ -1367,7 +1372,7 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
 <a href="https://youtu.be/g33LSGLwLzo" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-tip="youtube"><img src="https://media.discordapp.net/stickers/1217112512374505613.png?size=160" alt="" loading="eager" referrerpolicy="no-referrer"></a>
 </nav>
 </section>
-<section class="presence" id="presence" aria-label="Discord activity" aria-live="polite"><div class="pr-shell"><div class="pr-body" id="presenceBody"></div></div></section>
+<section class="presence" id="presence" aria-label="Discord activity" aria-live="polite"><div class="pr-shell"><div class="card-glare" aria-hidden="true"></div><div class="pr-body" id="presenceBody"></div></div></section>
 <div class="content-grid" hidden>
 <section class="panel" id="about-me">
 <h2><i aria-hidden="true" class="bx bx-user"></i>About me<button aria-label="Maximize section" class="expand-panel" title="Maximize" type="button"><i aria-hidden="true" class="bx bx-expand"></i></button></h2>
@@ -1642,29 +1647,33 @@ a.pr-row:hover .pr-art{transform:scale(1.04) rotate(-1.5deg)}
 </script>
 
 <script>
+// Cursor-follow glass tilt (slow eased return) for the profile card and the activity card.
 (() => {
-  const card = document.getElementById("heroCard");
-  if (!card || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const MAX = 11, EASE = 0.055; // degrees, smoothing (smaller = slower)
-  let tx = 0, ty = 0, rx = 0, ry = 0, raf = 0;
-  const tick = () => {
-    rx += (tx - rx) * EASE; ry += (ty - ry) * EASE;
-    card.style.setProperty("--rx", rx.toFixed(3) + "deg");
-    card.style.setProperty("--ry", ry.toFixed(3) + "deg");
-    raf = (Math.abs(tx - rx) > .005 || Math.abs(ty - ry) > .005) ? requestAnimationFrame(tick) : 0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const tilt = (el, MAX, EASE) => {
+    if (!el) return;
+    let tx = 0, ty = 0, rx = 0, ry = 0, raf = 0;
+    const tick = () => {
+      rx += (tx - rx) * EASE; ry += (ty - ry) * EASE;
+      el.style.setProperty("--rx", rx.toFixed(3) + "deg");
+      el.style.setProperty("--ry", ry.toFixed(3) + "deg");
+      raf = (Math.abs(tx - rx) > .005 || Math.abs(ty - ry) > .005) ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      ty = (x - .5) * 2 * MAX; tx = -(y - .5) * 2 * MAX;
+      el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      el.classList.add("is-hover"); kick();
+    });
+    const leave = () => { tx = 0; ty = 0; el.classList.remove("is-hover"); kick(); };
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("pointercancel", leave);
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    ty = (x - .5) * 2 * MAX; tx = -(y - .5) * 2 * MAX;
-    card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-    card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-    card.classList.add("is-hover"); kick();
-  });
-  const leave = () => { tx = 0; ty = 0; card.classList.remove("is-hover"); kick(); };
-  card.addEventListener("pointerleave", leave);
-  card.addEventListener("pointercancel", leave);
+  tilt(document.getElementById("heroCard"), 11, .055);
+  tilt(document.querySelector("#presence .pr-shell"), 9, .055);
 })();
 </script>
 <script>
