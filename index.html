@@ -1644,22 +1644,14 @@ body.is-live .snow-hint{animation:fadeIn 1s ease 2.6s forwards}
           });
         }
 
-        const startExperience = async () => {
-          try {
-            await audio.play();
-            document.body.classList.remove("is-locked");
-            if (entryGate) {
-              entryGate.classList.add("is-leaving");
-              window.setTimeout(() => entryGate.remove(), 650);
-            }
-            syncAudioButton();
-          } catch (error) {
-            const button = enterButton;
-            if (button) {
-              button.textContent = "Try Again";
-              button.setAttribute("aria-label", "Audio could not start. Try again.");
-            }
+        // Open the page right away; music must never block entry (slow or dead audio host, blocked autoplay).
+        const startExperience = () => {
+          document.body.classList.remove("is-locked");
+          if (entryGate) {
+            entryGate.classList.add("is-leaving");
+            window.setTimeout(() => entryGate.remove(), 650);
           }
+          audio.play().catch(() => { /* The corner button can retry later. */ }).finally(syncAudioButton);
         };
 
         enterButton?.addEventListener("click", startExperience);
