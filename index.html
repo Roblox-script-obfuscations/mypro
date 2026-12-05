@@ -1261,6 +1261,9 @@ body.is-live .hero-loc{animation-delay:1.5s}
 .hero-visits svg{width:1.45em;height:1.45em;flex:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
 body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
 @media(prefers-reduced-motion:reduce){.hero>.hero-visits{opacity:1!important;animation:none!important}}
+
+.corner-audio-indicator svg{display:block;width:1em;height:1em}
+.volume-popover svg{flex:0 0 auto;width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -1271,12 +1274,12 @@ body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
 <div class="corner-audio" id="cornerAudio">
   <button class="corner-avatar-button" id="cornerAudioToggle" type="button" aria-label="Play music" aria-pressed="false">
     <img src="https://i.pinimg.com/736x/38/d5/e9/38d5e93eb29a903e0800f447923c6ec2.jpg" alt="">
-    <span class="corner-audio-indicator" aria-hidden="true"><i class="bx bx-volume-full"></i></span>
+    <span class="corner-audio-indicator" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="ipTVolumeNotice0"><g fill="none" stroke="#fff" stroke-width="4"><path fill="#555" stroke-linejoin="round" d="M24 6v36c-7 0-12.201-9.16-12.201-9.16H6a2 2 0 0 1-2-2V17.01a2 2 0 0 1 2-2h5.799S17 6 24 6Z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M32 15a11.91 11.91 0 0 1 1.684 1.859A12.07 12.07 0 0 1 36 24c0 2.654-.846 5.107-2.278 7.09A11.936 11.936 0 0 1 32 33"></path><path stroke-linecap="round" d="M34.236 41.186C40.084 37.696 44 31.305 44 24c0-7.192-3.796-13.496-9.493-17.02"></path></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#ipTVolumeNotice0)"></path></svg></span>
   </button>
   <div class="volume-popover">
-    <i class="bx bx-volume-low" aria-hidden="true"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="ipTVolumeNotice1"><g fill="none" stroke="#fff" stroke-width="4"><path fill="#555" stroke-linejoin="round" d="M24 6v36c-7 0-12.201-9.16-12.201-9.16H6a2 2 0 0 1-2-2V17.01a2 2 0 0 1 2-2h5.799S17 6 24 6Z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M32 15a11.91 11.91 0 0 1 1.684 1.859A12.07 12.07 0 0 1 36 24c0 2.654-.846 5.107-2.278 7.09A11.936 11.936 0 0 1 32 33"></path><path stroke-linecap="round" d="M34.236 41.186C40.084 37.696 44 31.305 44 24c0-7.192-3.796-13.496-9.493-17.02"></path></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#ipTVolumeNotice1)"></path></svg>
     <input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.04" aria-label="Volume">
-    <i class="bx bx-volume-full" aria-hidden="true"></i>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="ipTVolumeNotice2"><g fill="none" stroke="#fff" stroke-width="4"><path fill="#555" stroke-linejoin="round" d="M24 6v36c-7 0-12.201-9.16-12.201-9.16H6a2 2 0 0 1-2-2V17.01a2 2 0 0 1 2-2h5.799S17 6 24 6Z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M32 15a11.91 11.91 0 0 1 1.684 1.859A12.07 12.07 0 0 1 36 24c0 2.654-.846 5.107-2.278 7.09A11.936 11.936 0 0 1 32 33"></path><path stroke-linecap="round" d="M34.236 41.186C40.084 37.696 44 31.305 44 24c0-7.192-3.796-13.496-9.493-17.02"></path></g></mask></defs><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#ipTVolumeNotice2)"></path></svg>
   </div>
 </div>
 
@@ -1618,6 +1621,39 @@ body.is-live .hero>.hero-visits{animation:fadeIn .8s ease 2.3s forwards}
     const run = () => document.body.classList.contains("is-live") ? setTimeout(() => show(v), 2300) : setTimeout(run, 300);
     run();
   })();
+})();
+</script>
+<script>
+// White sparkles that crumble off the cursor while it moves.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas");
+  c.setAttribute("aria-hidden", "true");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000";
+  document.body.appendChild(c);
+  const ctx = c.getContext("2d"); let dpr = 1, W = 0, H = 0;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener("resize", size);
+  const P = []; let lx = null, ly = null, raf = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const spawn = (x, y, n) => { for (let k = 0; k < n; k++) P.push({ x: x + rnd(-3, 3), y: y + rnd(-3, 3), vx: rnd(-.5, .5), vy: rnd(-.6, .2), g: rnd(.035, .075), r: rnd(1, 2.6), life: 0, max: rnd(70, 130), tw: rnd(0, 6.28) }); if (P.length > 260) P.splice(0, P.length - 260); };
+  addEventListener("pointermove", (e) => {
+    if (lx !== null) { const d = Math.hypot(e.clientX - lx, e.clientY - ly); if (d > 3) spawn(e.clientX, e.clientY, Math.min(3, 1 + (d / 24 | 0))); }
+    lx = e.clientX; ly = e.clientY; if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
+  addEventListener("pointerleave", () => { lx = ly = null; });
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i]; p.life++; p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy;
+      const t = p.life / p.max; if (t >= 1 || p.y > H + 10) { P.splice(i, 1); continue; }
+      const a = (1 - t) * (.65 + .35 * Math.sin(p.tw + p.life * .3));
+      ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(255,255,255,.9)"; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 - t * .4), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = P.length ? requestAnimationFrame(loop) : 0;
+  }
 })();
 </script>
 <!-- oneko cursor pet: adryd325/oneko.js -->
