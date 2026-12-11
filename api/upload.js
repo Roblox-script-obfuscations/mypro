@@ -30,8 +30,8 @@ module.exports = async (req, res) => {
           const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret, response: String(clientPayload) }) });
           const j = await r.json(); if (!j.success) throw new Error("Human check failed");
         }
-        if (!/\.(mp3|mp4)$/i.test(pathname)) throw new Error("Only .mp3 and .mp4 files are allowed");
-        return { allowedContentTypes: ["audio/mpeg","audio/mp3","video/mp4"], maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: false, allowOverwrite: false };
+        if (!/\.(mp3|mp4|pdf|html|json)$/i.test(pathname)) throw new Error("Only .mp3, .mp4, .pdf, .html and .json files are allowed");
+        return { allowedContentTypes: ["audio/mpeg","audio/mp3","video/mp4","application/pdf","text/html","application/json"], maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: false, allowOverwrite: false };
       },
       onUploadCompleted: async () => {},
     });
