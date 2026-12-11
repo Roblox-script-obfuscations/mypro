@@ -2,13 +2,13 @@ const { Readable } = require("stream");
 const zlib = require("zlib");
 const { T, SANDBOX, extOf } = require("./_types");
 module.exports = async (req, res) => {
-  const name = String((req.query && req.query.name) || "");
+  const id = String((req.query && req.query.id) || ""), name = String((req.query && req.query.name) || "");
   const ext = extOf(name);
-  if (!/^[\w.\-]{1,200}$/.test(name) || !T[ext]) { res.status(404).send("Not found"); return; }
+  if (!/^[a-z0-9]{16,40}$/.test(id) || !/^[\w.\-]{1,200}$/.test(name) || !T[ext]) { res.status(404).send("Not found"); return; }
   try {
     const { head } = require("@vercel/blob");
     let info = null, gz = false;
-    try { info = await head("files/" + name); } catch (e) { info = await head("files/" + name + ".gz"); gz = true; }
+    try { info = await head("files/" + id + "/" + name); } catch (e) { info = await head("files/" + id + "/" + name + ".gz"); gz = true; }
     const h = {};
     if (req.headers.range && !gz) h.range = req.headers.range;
     const up = await fetch(info.url, { headers: h });

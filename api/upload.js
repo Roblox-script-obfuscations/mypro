@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
           const j = await r.json(); if (!j.success) throw new Error("Human check failed");
         }
         const gzp = /\.gz$/i.test(pathname), base = gzp ? pathname.slice(0, -3) : pathname, ext = extOf(base);
-        if (!/^files\/[\w.\-]{1,200}$/.test(base) || !T[ext] || (gzp && !TEXTLIKE.has(ext))) throw new Error("This file type is not allowed");
+        if (!/^files\/[a-z0-9]{16,40}\/[\w.\-]{1,200}$/.test(base) || !T[ext] || (gzp && !TEXTLIKE.has(ext))) throw new Error("This file type is not allowed");
         return { allowedContentTypes: Object.values(T).concat(["application/gzip"]), maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: false, allowOverwrite: false };
       },
       onUploadCompleted: async () => {},

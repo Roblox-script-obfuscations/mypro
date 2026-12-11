@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/scripts/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?name=:name" },
+    { "source": "/scripts/:id([a-z0-9]{16,40})/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?id=:id&name=:name" },
     { "source": "/scripts", "destination": "/index.html" },
     { "source": "/scripts/", "destination": "/index.html" },
     { "source": "/tools", "destination": "/index.html" },
