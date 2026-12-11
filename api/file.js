@@ -1,25 +1,32 @@
 const { Readable } = require("stream");
+const zlib = require("zlib");
+const { T, SANDBOX, extOf } = require("./_types");
 module.exports = async (req, res) => {
   const name = String((req.query && req.query.name) || "");
-  if (!/^[\w.\-]{1,200}\.(mp3|mp4|pdf|html|json)$/i.test(name)) { res.status(404).send("Not found"); return; }
+  const ext = extOf(name);
+  if (!/^[\w.\-]{1,200}$/.test(name) || !T[ext]) { res.status(404).send("Not found"); return; }
   try {
     const { head } = require("@vercel/blob");
-    const info = await head("files/" + name);
+    let info = null, gz = false;
+    try { info = await head("files/" + name); } catch (e) { info = await head("files/" + name + ".gz"); gz = true; }
     const h = {};
-    if (req.headers.range) h.range = req.headers.range;
+    if (req.headers.range && !gz) h.range = req.headers.range;
     const up = await fetch(info.url, { headers: h });
     if (!up.ok && up.status !== 206) { res.status(404).send("Not found"); return; }
     res.status(up.status);
-    for (const k of ["content-type", "content-length", "content-range", "etag", "last-modified"]) { const v = up.headers.get(k); if (v) res.setHeader(k, v); }
-    res.setHeader("accept-ranges", "bytes");
+    for (const k of ["content-range", "etag", "last-modified"]) { const v = up.headers.get(k); if (v) res.setHeader(k, v); }
+    let ct = T[ext]; if (ct.startsWith("text/") || /json|xml/.test(ct)) ct += "; charset=utf-8";
+    res.setHeader("content-type", ct);
+    res.setHeader("accept-ranges", gz ? "none" : "bytes");
     res.setHeader("cache-control", "public, max-age=3600");
     res.setHeader("access-control-allow-origin", "*");
     res.setHeader("content-disposition", "inline");
     res.setHeader("x-content-type-options", "nosniff");
-    const ext = name.split(".").pop().toLowerCase();
-    const CT = { mp3: "audio/mpeg", mp4: "video/mp4", pdf: "application/pdf", html: "text/html; charset=utf-8", json: "application/json; charset=utf-8" };
-    res.setHeader("content-type", CT[ext]);
-    if (ext === "html") res.setHeader("content-security-policy", "sandbox allow-scripts allow-forms allow-popups allow-modals");
-    Readable.fromWeb(up.body).pipe(res);
+    if (SANDBOX.has(ext)) res.setHeader("content-security-policy", "sandbox allow-scripts allow-forms allow-popups allow-modals");
+    const body = Readable.fromWeb(up.body);
+    if (gz) {
+      if (/\bgzip\b/.test(String(req.headers["accept-encoding"] || ""))) { res.setHeader("content-encoding", "gzip"); res.setHeader("vary", "accept-encoding"); body.pipe(res); }
+      else body.pipe(zlib.createGunzip()).pipe(res);
+    } else { const l = up.headers.get("content-length"); if (l) res.setHeader("content-length", l); body.pipe(res); }
   } catch (e) { res.status(404).send("Not found"); }
 };

@@ -1,3 +1,4 @@
+const { T, TEXTLIKE, extOf } = require("./_types");
 let blobClient = null;
 async function getBlob() {
   if (blobClient) return blobClient;
@@ -30,8 +31,9 @@ module.exports = async (req, res) => {
           const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret, response: String(clientPayload) }) });
           const j = await r.json(); if (!j.success) throw new Error("Human check failed");
         }
-        if (!/\.(mp3|mp4|pdf|html|json)$/i.test(pathname)) throw new Error("Only .mp3, .mp4, .pdf, .html and .json files are allowed");
-        return { allowedContentTypes: ["audio/mpeg","audio/mp3","video/mp4","application/pdf","text/html","application/json"], maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: false, allowOverwrite: false };
+        const gzp = /\.gz$/i.test(pathname), base = gzp ? pathname.slice(0, -3) : pathname, ext = extOf(base);
+        if (!/^files\/[\w.\-]{1,200}$/.test(base) || !T[ext] || (gzp && !TEXTLIKE.has(ext))) throw new Error("This file type is not allowed");
+        return { allowedContentTypes: Object.values(T).concat(["application/gzip"]), maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: false, allowOverwrite: false };
       },
       onUploadCompleted: async () => {},
     });

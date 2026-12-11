@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/scripts/:name([\\w.\\-]+\\.(?:mp3|mp4|pdf|html|json))", "destination": "/api/file?name=:name" },
+    { "source": "/scripts/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?name=:name" },
     { "source": "/scripts", "destination": "/index.html" },
     { "source": "/scripts/", "destination": "/index.html" },
     { "source": "/tools", "destination": "/index.html" },
