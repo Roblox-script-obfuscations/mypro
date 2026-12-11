@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
           const j = await r.json(); if (!j.success) throw new Error("Human check failed");
         }
         if (!/\.(mp3|mp4)$/i.test(pathname)) throw new Error("Only .mp3 and .mp4 files are allowed");
-        return { allowedContentTypes: ["audio/mpeg","audio/mp3","video/mp4"], maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: true };
+        return { allowedContentTypes: ["audio/mpeg","audio/mp3","video/mp4"], maximumSizeInBytes: 1024*1024*1024, addRandomSuffix: false, allowOverwrite: false };
       },
       onUploadCompleted: async () => {},
     });
