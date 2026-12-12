@@ -30,6 +30,5 @@ export default function middleware(request) {
     else if (!h.get("accept-language") && !path.startsWith("/api/")) why = "no-lang";
   }
   if (why) { console.log("[blocked] " + why + " | " + path + " | " + ua.slice(0, 160) + " | " + (h.get("sec-fetch-mode") || "-") + "/" + (h.get("sec-fetch-dest") || "-") + " | " + (h.get("x-vercel-ip-country") || "-")); return decoy(); }
-  if (path === "/" || path === "/index.html") console.log("[page] " + ua.slice(0, 160) + " | " + (h.get("sec-fetch-mode") || "-") + "/" + (h.get("sec-fetch-dest") || "-") + "/" + (h.get("sec-fetch-site") || "-") + " | lang=" + (h.get("accept-language") || "-").slice(0, 20) + " | ch=" + (h.get("sec-ch-ua") || "-").slice(0, 60) + " | " + (h.get("x-vercel-ip-country") || "-"));
   // returning nothing lets the request continue to the real site
 }
