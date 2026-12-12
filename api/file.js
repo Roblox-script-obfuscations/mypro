@@ -1,16 +1,15 @@
 const { Readable } = require("stream");
 const zlib = require("zlib");
 const { T, SANDBOX, TEXTLIKE, extOf } = require("./_types");
-const L = require("./_lib");
+const TOOLS = /curl|wget|httpie|powershell|python|go-http|libwww|aiohttp|axios|node-fetch|undici|okhttp|java\/|ruby|perl|postman|insomnia/i;
 
 const notFound = (res) => { res.statusCode = 302; res.setHeader("location", "/404"); res.setHeader("cache-control", "no-store"); res.end(); };
 const BLOCKED_DEST = new Set(["script", "style", "worker", "sharedworker", "serviceworker", "audioworklet", "paintworklet", "embed", "object", "frame", "iframe", "manifest", "xslt"]);
 
-// Protected files: only their owner, in a real browser, from this site (or typed into the address bar).
-function mayReadProtected(req, owner) {
+// Protected links open only in a real browser: opened from this site or typed into the address bar.
+function browserOnly(req) {
   const h = req.headers || {}, ua = String(h["user-agent"] || "");
-  const s = L.getSession(req); if (!s || s.u !== owner) return false;
-  if (!ua || L.TOOLS.test(ua)) return false;
+  if (!ua || TOOLS.test(ua)) return false;
   const site = h["sec-fetch-site"]; if (site !== "same-origin" && site !== "none") return false;
   if (BLOCKED_DEST.has(String(h["sec-fetch-dest"] || ""))) return false;
   if (h.origin) { let o = ""; try { o = new URL(h.origin).host; } catch (e) {} if (o !== h.host) return false; }
@@ -19,17 +18,13 @@ function mayReadProtected(req, owner) {
 
 module.exports = async (req, res) => {
   const q = req.query || {};
-  const id = String(q.id || ""), name = String(q.name || ""), user = String(q.user || ""), raw = q.raw === "1", ext = extOf(name);
-  if (!/^[a-z0-9]{16,48}$/.test(id) || !/^[\w.\-]{1,200}$/.test(name) || !T[ext] || (user && !/^[a-z0-9]{3,30}$/.test(user))) return notFound(res);
+  const id = String(q.id || ""), name = String(q.name || ""), prot = q.protect === "1", raw = q.raw === "1" || prot, ext = extOf(name);
+  if (!/^[a-z0-9]{16,48}$/.test(id) || !/^[\w.\-]{1,200}$/.test(name) || !T[ext] || (prot && id.length < 32)) return notFound(res);
+  if (prot && !browserOnly(req)) return notFound(res);
   try {
     const { head } = require("@vercel/blob");
     const find = async (p) => { try { return { info: await head(p), gz: false }; } catch (e) {} try { return { info: await head(p + ".gz"), gz: true }; } catch (e) {} return null; };
-    let found = null, prot = false;
-    if (user) {
-      const p = await find("p/" + user + "/" + id + "/" + name);
-      if (p) { if (!mayReadProtected(req, user)) return notFound(res); found = p; prot = true; }
-      else found = await find("f/" + user + "/" + id + "/" + name);
-    } else found = await find("files/" + id + "/" + name);
+    const found = await find((prot ? "p/" : "files/") + id + "/" + name);
     if (!found) return notFound(res);
     const gz = found.gz;
     const h = {};
@@ -47,7 +42,7 @@ module.exports = async (req, res) => {
     if (SANDBOX.has(ext) && !asText) res.setHeader("content-security-policy", "sandbox allow-scripts allow-forms allow-popups allow-modals");
     if (prot) {
       res.setHeader("cache-control", "private, no-store, max-age=0");
-      res.setHeader("vary", "Cookie, Sec-Fetch-Site, Sec-Fetch-Dest, Origin");
+      res.setHeader("vary", "Sec-Fetch-Site, Sec-Fetch-Dest, Origin, User-Agent");
       res.setHeader("cross-origin-resource-policy", "same-origin");
       res.setHeader("referrer-policy", "no-referrer");
       res.setHeader("x-robots-tag", "noindex, nofollow, noarchive");
@@ -57,7 +52,7 @@ module.exports = async (req, res) => {
     }
     const body = Readable.fromWeb(up.body);
     if (gz) {
-      if (/\bgzip\b/.test(String(req.headers["accept-encoding"] || ""))) { res.setHeader("content-encoding", "gzip"); res.setHeader("vary", (prot ? "Cookie, Sec-Fetch-Site, Sec-Fetch-Dest, Origin, " : "") + "Accept-Encoding"); body.pipe(res); }
+      if (/\bgzip\b/.test(String(req.headers["accept-encoding"] || ""))) { res.setHeader("content-encoding", "gzip"); res.setHeader("vary", (prot ? "Sec-Fetch-Site, Sec-Fetch-Dest, Origin, User-Agent, " : "") + "Accept-Encoding"); body.pipe(res); }
       else body.pipe(zlib.createGunzip()).pipe(res);
     } else { const l = up.headers.get("content-length"); if (l) res.setHeader("content-length", l); body.pipe(res); }
   } catch (e) { notFound(res); }

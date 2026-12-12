@@ -4,11 +4,9 @@
     { "source": "/scripts/", "destination": "/tools", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/protect/raw/:id([a-z0-9]{32,48})/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?protect=1&id=:id&name=:name" },
     { "source": "/tools/raw/:id([a-z0-9]{16,48})/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?raw=1&id=:id&name=:name" },
     { "source": "/tools/:id([a-z0-9]{16,48})/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?id=:id&name=:name" },
-    { "source": "/tools/:user([a-z0-9]{3,30})/raw/:id([a-z0-9]{16,48})/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?raw=1&user=:user&id=:id&name=:name" },
-    { "source": "/tools/:user([a-z0-9]{3,30})/:id([a-z0-9]{16,48})/:name([\\w.\\-]+\\.[A-Za-z0-9]{1,5})", "destination": "/api/file?user=:user&id=:id&name=:name" },
-    { "source": "/tools/:user([a-z0-9]{3,30})", "destination": "/index.html" },
     { "source": "/tools", "destination": "/index.html" },
     { "source": "/tools/", "destination": "/index.html" },
     { "source": "/404", "destination": "/404.html" }
